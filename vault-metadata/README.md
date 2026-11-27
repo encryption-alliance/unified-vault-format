@@ -80,11 +80,11 @@ If required, further `alg`-specific header parameters MUST be added in the per-r
 > [!NOTE]
 > In order to comply with [RFC 7516, Section 4.3](https://datatracker.ietf.org/doc/html/rfc7516#section-4.3), any UVF-specific parameters, such as `uvf.spec.version` MUST be prefixed with `uvf.`.
 >
-> Application-specific parameters MUST be prefixed accordingly, e.g. using `com.example.`.
+> Vendor-specific parameters MAY be added to the protected header as well as to the per-recipient unprotected header. They MUST be prefixed in reverse-DNS notation, e.g. using `com.example.`. Since the value of `crit` is predefined, they cannot be marked critical: clients ignore parameters they do not understand, but preserve them when writing the file (see [Writing](../implementation-notes.md#writing)).
 
 #### Example Protected Header
 
-As the current version of this specification only allows for predefined parameter values, nothing but the parameter order may change. The base64url-encoded version of the protected header for spec version 1 should therefore always be this:
+As the current version of this specification only allows for predefined values of the required parameters, a protected header without vendor-specific parameters differs in nothing but the parameter order. Its base64url-encoded version for spec version 1 should therefore be this:
 
 ```json
 "protected": "eyJlbmMiOiJBMjU2R0NNIiwiY3R5IjoianNvbiIsImNyaXQiOlsidXZmLnNwZWMudmVyc2lvbiJdLCJ1dmYuc3BlYy52ZXJzaW9uIjoxfQ"
