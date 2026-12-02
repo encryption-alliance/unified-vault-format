@@ -57,14 +57,20 @@ The file is formatted in _JWE JSON Serialization_ format ([RFC 7516, Section 3.2
 > [!NOTE]
 > While the _JWE Compact Serialization_ is more broadly adapted, the JSON serialization is more flexible, allowing multiple distinct vault keys or even vault key types to be used in parallel.
 
+### Vendor-Specific Names
+
+Vendors MAY extend the file with their own header parameters, payload members and `kid` values, where the respective sections below allow it. The same naming rule applies to all of them: a vendor-specific name MUST use reverse domain name notation, i.e. begin with a domain name controlled by the vendor, written in reverse order and followed by a dot, e.g. `com.example.`. This makes it a Collision-Resistant Name as defined in [RFC 7515, Section 2](https://datatracker.ietf.org/doc/html/rfc7515#section-2).
+
+The prefix `uvf.` is reserved for names defined by this specification.
+
 ### JOSE Header
 
-With this version of the UVF specification, the following registered header parameters are required:
+With this version of the UVF specification, the following header parameters are required:
 
 | Location | Header Parameter | Allowed Values | Remark |
 |---|---|---|---|
 | Per-Recipient Unprotected Header | `alg` | any | Application-dependent |
-| Per-Recipient Unprotected Header | `kid` | any, if prefixed | MUST use application-specific prefix in reverse-DNS notation, MUST be unique within the file and MUST have an entry in [`recipientDetails`](#recipient-details) |
+| Per-Recipient Unprotected Header | `kid` | any, if prefixed | MUST be a [vendor-specific name](#vendor-specific-names), MUST be unique within the file and MUST have an entry in [`recipientDetails`](#recipient-details) |
 | Protected Header | `enc` | `A256GCM` | Further encryption algorithms may be added in future revisions |
 | Protected Header | `cty` | `json` | `application/json` formally correct but `application/` SHOULD be omitted [as per RFC 7515](https://datatracker.ietf.org/doc/html/rfc7515.html#section-4.1.10) |
 | Protected Header | `crit` | `["uvf.spec.version"]` | |
@@ -78,9 +84,9 @@ If required, further `alg`-specific header parameters MUST be added in the per-r
 > Even if only a single recipient exists, it MUST be added to the `recipients` array. Consequently, `alg` and `kid` MUST NOT be part of the `protected` nor the `unprotected` header.
 
 > [!NOTE]
-> In order to comply with [RFC 7516, Section 4.3](https://datatracker.ietf.org/doc/html/rfc7516#section-4.3), any UVF-specific parameters, such as `uvf.spec.version` MUST be prefixed with `uvf.`.
+> UVF-specific header parameters such as `uvf.spec.version` are not IANA-registered and therefore Public Header Parameter Names as per [RFC 7516, Section 4.2](https://datatracker.ietf.org/doc/html/rfc7516#section-4.2). The `uvf.` prefix makes them collision-resistant.
 >
-> Vendor-specific parameters MAY be added to the protected header as well as to the per-recipient unprotected header. They MUST be prefixed in reverse-DNS notation, e.g. using `com.example.`. Since the value of `crit` is predefined, they cannot be marked critical: clients ignore parameters they do not understand, but preserve them when writing the file (see [Writing](../implementation-notes.md#writing)).
+> Vendor-specific parameters MAY be added to the protected header as well as to the per-recipient unprotected header, named as specified in [Vendor-Specific Names](#vendor-specific-names). Since the value of `crit` is predefined, they cannot be marked critical: clients ignore header parameters they do not understand, but preserve those of the protected header when writing the file (see [Writing](../implementation-notes.md#writing)).
 
 #### Example Protected Header
 
@@ -140,8 +146,7 @@ With this version of the UVF specification, the payload MUST contain at least th
 > When values such as a byte sequences have no native representation in JSON, they are base64url-encoded without padding.
 
 > [!IMPORTANT]
-> Implementors MUST make sure to leniently parse this JSON object in regards to unknown fields. Further fields MAY be added for vendor-specific use.
-> Vendor-specific fields MUST use reverse domain name notation to avoid collisions.
+> Implementors MUST make sure to leniently parse this JSON object in regards to unknown members. Further members MAY be added to the payload for vendor-specific use, named as specified in [Vendor-Specific Names](#vendor-specific-names). Clients preserve payload members they do not understand when writing the file (see [Writing](../implementation-notes.md#writing)).
 >
 > If `fileFormat`, `nameFormat`, or `kdf` values are not defined in the version of this specification denoted by `uvf.spec.version`, it violates the specification, requiring the application to halt processing.
 
@@ -191,7 +196,7 @@ Deriving IDs from seed values makes concurrent additions mergeable: the union of
 * The object MUST contain the recipient's key management algorithm in an `alg` member, equal to the `alg` of the recipient's unprotected header.
 * For recipients whose `alg` wraps the CEK with a public key, the object MUST contain the recipient's public key as a JWK ([RFC 7517](https://datatracker.ietf.org/doc/html/rfc7517)) in a `jwk` member. If the JWK contains an `alg` member, it MUST equal the object's `alg`.
 * For recipients whose `alg` uses a symmetric KEK, the object MUST NOT contain a `jwk` member.
-* Further members MAY be added for vendor-specific use, using reverse domain name notation, e.g. to commit the parameters of a password-based key derivation.
+* Further members MAY be added for vendor-specific use, named as specified in [Vendor-Specific Names](#vendor-specific-names), e.g. to commit the parameters of a password-based key derivation.
 
 The recipient list is part of the encrypted payload for two reasons. First, the per-recipient unprotected headers are not covered by the JWE integrity protection, so an adversary with write access to the storage could alter them, e.g. replace a recipient's public key by its own so that the next client writing the file wraps the CEK for the adversary, or downgrade a recipient's `alg` and key derivation parameters. Second, whoever knows a recipient's public key can author a `vault.uvf` that this recipient will decrypt successfully. Public keys of recipients are therefore confidential to the vault's members: they MUST NOT be stored in any unencrypted part of the file and MUST NOT be disclosed beyond the parties entitled to write `vault.uvf`. When wrapping the CEK, clients use only the algorithms and public keys from `recipientDetails` (see [Writing](../implementation-notes.md#writing)).
 

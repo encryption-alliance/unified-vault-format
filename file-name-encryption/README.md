@@ -2,7 +2,7 @@
 
 ## Approved File Name Formats
 
-File name formats are specified by the [vault metadata file](../vault-metadata/README.md) in its `nameFormat` field.
+File name formats are specified by the [vault metadata file](../vault-metadata/README.md) in its `nameFormat` payload member.
 
 This is an exhaustive list of file name formats that have been defined in this version of the specification and MUST be supported by conforming applications:
 
