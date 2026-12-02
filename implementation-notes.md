@@ -10,7 +10,7 @@ All rules in this document are normative. They are independent of the configured
 
 Every client MUST validate `vault.uvf` on every unlock, before deriving any key from its content, and MUST reject the file if any check fails. Validation consists of the checks listed below in addition to the JWE integrity check and the format checks stated in [Encrypted Content](vault-metadata/README.md#encrypted-content).
 
-* The protected header contains exactly the parameters and values listed in [JOSE Header](vault-metadata/README.md#jose-header), in particular `zip` is absent and `uvf.spec.version` is supported.
+* The protected header contains the parameters listed in [JOSE Header](vault-metadata/README.md#jose-header) with the values listed there, in particular `uvf.spec.version` is supported, and `zip` is absent. Any further parameter MUST be ignored if the client does not understand it and is no reason to reject the file.
 * Every element of the `recipients` array has a unique `kid`, and the set of these `kid` values equals the set of keys of `recipientDetails` in the payload.
 * Every element of the `recipients` array has an `alg` equal to the `alg` of its `recipientDetails` entry.
 * Every entry of `recipientDetails` contains a `jwk` if and only if its `alg` wraps the CEK with a public key, and if that `jwk` has an `alg` member, it equals the entry's `alg`.
@@ -42,7 +42,9 @@ A client MUST only write `vault.uvf` based on a version it has read and [validat
 2. wrap the CEK for every recipient listed in the validated `recipientDetails`, plus recipients the client adds, minus recipients the client removes,
 3. use only the algorithms and public keys contained in the validated `recipientDetails` for wrapping, never values from the unprotected headers; adding a recipient means adding its `recipientDetails` entry and its `recipients` element in the same write,
 4. carry over all seeds of the validated version, since `seeds` is append-only,
-5. when removing a recipient, add a new seed and set it as `latestSeed` in the same write (see [Removing Recipients and Compromised KEKs](vault-metadata/README.md#removing-recipients-and-compromised-keks)).
+5. carry over all protected header parameters of the validated version, including vendor-specific ones the client does not understand,
+6. carry over all payload members of the validated version that the client does not understand, including vendor-specific ones; this also applies to the members of every `recipientDetails` entry whose recipient is not removed,
+7. when removing a recipient, add a new seed and set it as `latestSeed` in the same write (see [Removing Recipients and Compromised KEKs](vault-metadata/README.md#removing-recipients-and-compromised-keks)).
 
 Since the CEK is wrapped anew, the writing client MUST hold the KEK of every symmetric recipient. A client that unlocked the vault with a different recipient's key, e.g. a recovery key, therefore MUST NOT write `vault.uvf` unless it replaces every symmetric recipient it cannot re-wrap for, e.g. by setting a new password.
 

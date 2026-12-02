@@ -17,7 +17,7 @@ The checks a client performs on the file header are specified in the [Implementa
 
 ## File Formats
 
-File formats are specified by the [vault metadata file](../vault-metadata/README.md) in its `fileFormat` field.
+File formats are specified by the [vault metadata file](../vault-metadata/README.md) in its `fileFormat` payload member.
 
 This is an exhaustive list of file body formats that have been defined in this version of the specification and MUST be supported by conforming applications:
 

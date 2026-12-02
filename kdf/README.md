@@ -1,7 +1,7 @@
 # Key Derivation Functions
 
 The KDF is used to
-1. derive subkeys from the vault's seeds, which are stored in the `seeds` field of the [vault metadata file](../vault-metadata/README.md),
+1. derive subkeys from the vault's seeds, which are stored in the `seeds` payload member of the [vault metadata file](../vault-metadata/README.md),
 2. expand these subkeys to meet the length requirements for specific algorithms, or
 3. deterministically derive other high-entropy data such as salts or IVs
 
@@ -32,7 +32,7 @@ A context MUST NOT be used with more than one output length, since the KDFs list
 
 ## Available KDFs
 
-The KDF for a given vault is specified by the `kdf` field in its [vault metadata file](../vault-metadata/README.md). This is an exhaustive list of functions that conforming applications MUST support:
+The KDF for a given vault is specified by the `kdf` payload member of its [vault metadata file](../vault-metadata/README.md). This is an exhaustive list of functions that conforming applications MUST support:
 
 | ID          | Description                       |
 |-------------|-----------------------------------|
