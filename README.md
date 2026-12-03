@@ -24,10 +24,13 @@ The standardization process is supported by some well-known FOSS products that s
 * [gocryptfs](https://github.com/rfjakob/gocryptfs/)
 * [rclone](https://github.com/rclone/rclone/)
 
+## Conventions
+The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY in this specification are to be interpreted as described in BCP 14 ([RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119), [RFC 8174](https://datatracker.ietf.org/doc/html/rfc8174)) when, and only when, they appear in all capitals.
+
 ## Contribute
-* :memo: Read about of [Design Requirements](Requirements.md)
+* :memo: Read about the [Design Requirements](Requirements.md)
 * :lock: Read the [Threat Model and Security Considerations](security-considerations.md)
-* :white_check_mark: Read the [Implementation Notes](implementation-notes.md) for the checks and constraints a client must observe
+* :white_check_mark: Read the [Implementation Notes](implementation-notes.md) for the checks and constraints an application must observe
 * :speech_balloon: Join our [discussions](https://github.com/encryption-alliance/unified-vault-format/discussions)
 * :speaking_head: Invite other tool vendors to join the effort
 * :stethoscope:	Security audits and enhancements are highly welcome :wink:

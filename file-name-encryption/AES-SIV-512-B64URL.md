@@ -8,24 +8,24 @@ Every directory requires certain metadata that affects the file name encryption 
 * the directory ID
 
 This data is immutable and therefore linked with a directory eternally, surviving renames/moves. This data is stored in a file called `dir.uvf`, which is stored in two places:
-1. Within the parent dir (except for root), where it serves a link to the child dir
-2. In the child dir itself (allowing disaster recovery without the parent). 
+1. Within the parent directory (except for the root directory), where it serves as a link to the child directory
+2. In the child directory itself (allowing disaster recovery without the parent). 
 
-Both copies contain the same `dirId` and reference the same seed ID. During traversal, only the copy within the parent dir is used; the copy within the child dir is used for recovery only (see [Implementation Notes](#implementation-notes)).
+Both copies contain the same `dirId` and reference the same seed ID. During traversal, only the copy within the parent directory is used; the copy within the child directory is used for recovery only (see [Implementation Notes](#implementation-notes)).
 
 > [!NOTE]
 > **Disaster recovery without the parent:**
-> Imagine cleartext folder structure `a/b/c/` but sync fails and `a/b/` gets lost. With this information, `?/?/c/` and 
+> Imagine cleartext directory structure `a/b/c/` but sync fails and `a/b/` gets lost. With this information, `?/?/c/` and 
 > all its children can still be recovered. The `dirId` required for name decryption would otherwise only be available 
-> within the lost parent dir.
+> within the lost parent directory.
 
 The exact file structure of `dir.uvf` will be discussed in more detail [below](#format-of-diruvf-and-symlinkuvf).
 
 ### Directory Seed
 
-At creation time, a directory's seed is always the `latestSeed` as defined in the [vault metadata file](../vault-metadata/README.md#encrypted-content). In case of the root directory this happens to also be the `initialSeed`.
+At creation time, a directory's seed is always the seed referenced by `latestSeed` in the [vault metadata file](../vault-metadata/README.md#encrypted-payload). In case of the root directory this happens to also be the one referenced by `initialSeed`.
 
-When navigating into a directory, the seed is read from the corresponding `dir.uvf`'s file header. More precisely, the header contains the seed ID, and the seed can then be looked up in the `seeds` in [vault metadata file](../vault-metadata/README.md#encrypted-content).
+When navigating into a directory, the seed is read from the corresponding `dir.uvf`'s file header. More precisely, the header contains the seed ID, and the seed can then be looked up in the `seeds` of the [vault metadata file](../vault-metadata/README.md#encrypted-payload).
 
 > [!NOTE]
 > A directory's seed is used to derive file name encryption keys used to encrypt the directory's direct children's names. Since the seed is immutable, new child nodes added at a later time will use the same file name encryption keys as old children.
@@ -34,21 +34,21 @@ When navigating into a directory, the seed is read from the corresponding `dir.u
 
 ### Directory ID
 
-The directory ID is a unique sequence of 32 random bytes (taking the birthday paradox into account, collision probability is therefore 2^-128).
+The directory ID is a unique sequence of 32 random bytes (taking the birthday paradox into account, collision probability is therefore $2^{-128}$).
 
 ```ts
-let dirId = csprng(len: 32)
+let dirId = csprng(bytes: 32)
 ```
 
-The only exception to this is the root directory ID, which is deterministically derived from the `initialSeed` using the [KDF](../kdf/README.md):
+The only exception to this is the root directory ID, which is deterministically derived from the seed referenced by `initialSeed` using the [KDF](../kdf/README.md):
 
 ```ts
-let rootDirId = kdf(secret: initialSeed, len: 32, context: "rootDirId")
+let rootDirId = kdf(secret: seeds[initialSeed], len: 32, context: "rootDirId")
 ```
 
 ## Deriving Encryption Keys
 
-All file names are encrypted using AES-SIV, which requires a 512 bit key (which is internally split into two 256 bit AES keys). Furthermore we need a 512 bit key for HMAC computations. We use the directory-specific seed from `dir.uvf` and feed it into the [KDF](../kdf/README.md):
+All file names are encrypted using AES-SIV, which requires a 512-bit key (which is internally split into two 256-bit AES keys). Furthermore we need a 512-bit key for HMAC computations. We use the directory-specific seed from `dir.uvf` and feed it into the [KDF](../kdf/README.md):
 
 ```ts
 let sivKey = kdf(secret: seed, len: 64, context: "siv")
@@ -57,48 +57,48 @@ let hmacKey = kdf(secret: seed, len: 64, context: "hmac")
 
 ## Mapping Directory IDs to Paths
 
-When traversing directories, the directory ID of a given subdirectory is processed in three steps to determine the storage path inside the vault:
+When traversing directories, the directory ID of a given subdirectory is processed in four steps to determine its ciphertext path inside the vault:
 
 1. Compute the HMAC of the `dirId` using SHA-256 and the `hmacKey`
 1. Truncate the result. Keep the leftmost 160 bits, discard the remaining 96 bits
 1. Encode the truncated hash with Base32 to get a string of printable chars
-1. Construct the directory path by resolving substrings of the encoded hash relative to `{vaultRoot}/d/`
-    * split of the first two characters of the encoded hash (allowing for a total of 1024 directories within the base directory)
+1. Construct the ciphertext path by resolving substrings of the encoded hash relative to `{vaultRoot}/d/`
+    * split off the first two characters of the encoded hash (allowing for a total of 1024 directories within `d/`)
     * use the remaining 30 characters of the encoded hash as the second level directory
 
 ```ts
 let dirIdHash = hmacSha256(data: dirId, key: hmacKey)
 let truncatedHash = dirIdHash[0..20]
-let dirIdString = base32(truncatedHash)
+let dirIdString = base32(data: truncatedHash)
 let dirPath = vaultRoot + '/d/' + dirIdString[0..2] + '/' + dirIdString[2..32]
 ```
 
 > [!NOTE]
 > Due to the nature of hierarchical data structures, traversing file trees is an inherently top-down process, allowing the use of one-way hash functions.
 >
-> Base32 is used to get an encoding that works with case insensitive file systems and limits the number of nodes within `d/` to `32^2`.
+> Base32 is used to get an encoding that works with case insensitive file systems and limits the number of nodes within `d/` to $32^2$.
 >
-> The truncation of the hash is done to to balance sufficient collision resistance and output length (to accommodate systems that have path length limitations).
+> The truncation of the hash is done to balance sufficient collision resistance and output length (to accommodate systems that have path length limitations).
 
 > [!TIP]
 > Splitting the `dirIdString` into a path like `d/AB/CDEFGHIJKLMNOPQRSTUVWXYZ234567` is inspired by Cryptomator's former vault formats and serves two purposes:
-> 1. Gather all data within a single data dir, uncluttering the root dir
-> 2. Having at most `32^2` subdirectories within `d`
+> 1. Gather all data within the single directory `d/`, uncluttering the vault root
+> 2. Having at most $32^2$ subdirectories within `d/`
 
-Regardless of the hierarchy of cleartext paths, ciphertext directories are always stored in a flattened structure. All directories will therefore effectively be siblings (or cousins, to be precise).
+Regardless of the hierarchy of cleartext paths, directories are always stored in a flattened structure. All directories will therefore effectively be siblings (or cousins, to be precise).
 
 
 ## Encryption of Node Names
 
 The cleartext name of a node gets encoded using UTF-8 in [Normalization Form C](https://unicode.org/reports/tr15/#Norm_Forms) to get a unique binary representation.
 
-The byte sequence is then encrypted using AES-SIV as defined in [RFC 5297](https://tools.ietf.org/html/rfc5297). In order to bind the node to the containing directory, preventing undetected manipulation of the folder structure, the directory ID of the parent folder is used as associated data.
-The associated data vector passed to S2V ([RFC 5297, Section 2.4](https://tools.ietf.org/html/rfc5297#section-2.4)) MUST consist of exactly one component, the 32 byte `parentDirId`. No nonce is used.
+The byte sequence is then encrypted using AES-SIV as defined in [RFC 5297](https://datatracker.ietf.org/doc/html/rfc5297). In order to bind the node to the containing directory, preventing undetected manipulation of the directory structure, the directory ID of the parent directory is used as associated data.
+The associated data vector passed to S2V ([RFC 5297, Section 2.4](https://datatracker.ietf.org/doc/html/rfc5297#section-2.4)) MUST consist of exactly one component, the 32 byte `parentDirId`. No nonce is used.
 
 Lastly, the ciphertext is encoded with unpadded base64url and a file extension is added.
 
 ```ts
-let ciphertext = aesSiv(secret: cleartextName, ad: parentDirId, key: sivKey)
+let ciphertext = aesSiv(cleartext: cleartextName, ad: parentDirId, key: sivKey)
 let ciphertextName = base64url(data: ciphertext) + '.uvf'
 ```
 
@@ -118,14 +118,14 @@ Depending on the [type of a cleartext node](README.md#node-types), the encrypted
 
 ### Format of `dir.uvf` and `symlink.uvf`
 
-`dir.uvf` is the directory metadata object and `symlink.uvf` the symlink metadata object of this format. Both are encrypted using the [content encryption mechanism](../file-content-encryption/README.md) configured for the vault, with the header key derived using the KDF context `dirHeader` or `symlinkHeader` respectively (see [General requirements](../file-content-encryption/README.md#general-requirements)).
+`dir.uvf` is the directory metadata object and `symlink.uvf` the symlink metadata object of this format. Both are encrypted using the [content encryption format](../file-content-encryption/README.md#content-encryption-formats) configured for the vault, with the header key derived using the KDF context `dirHeader` or `symlinkHeader` respectively (see [General requirements](../file-content-encryption/README.md#general-requirements)).
 
 The cleartext content of `dir.uvf` is the 32 byte dirId. The seed referenced by this file's header doubles as the seed of the child directory.
 
 The cleartext content of `symlink.uvf` is an UTF-8 string in Normalization Form C, denoting the cleartext target of the symlink. See [Implementation Notes](../implementation-notes.md#file-names) for how applications treat decrypted names and targets.
 
 > [!CAUTION]
-> Every `*.uvf` file MUST be encrypted independently, particularly the two `dir.uvf` copies that contain the same dirId. This is required for indistinguishable ciphertexts, avoiding the leakage of the nested dir structure.
+> The two `dir.uvf` copies of a directory contain the same dirId but MUST NOT be copies of each other: each has a file header of its own (see [General requirements](../file-content-encryption/README.md#general-requirements)). Identical ciphertexts would link a directory to its entry in the parent directory and thereby leak the nested directory structure.
 
 ### Example Directory Structure
 
@@ -165,15 +165,15 @@ Thus, for a given cleartext directory structure like this...
 
 #### List contents of `/`:
 
-1. Use `initialSeed` as a seed for the root directory
-1. compute `rootDirId` and corresponding ciphertext dir path -> `d/BZ/R4VZSS5PEF7TU3PMFIMON5GJRNBDWA`
+1. Use the seed referenced by `initialSeed` as the seed for the root directory
+1. compute `rootDirId` and corresponding ciphertext path -> `d/BZ/R4VZSS5PEF7TU3PMFIMON5GJRNBDWA`
 1. list direct children within `d/BZ/R4VZSS5PEF7TU3PMFIMON5GJRNBDWA`
     * `dir.uvf` (file)
     * `5TyvCyF255sRtfrIv83ucADQ.uvf` (file)
-    * `FHTa55bHsUfVDbEb0gTL9hZ8nho.uvf` (dir)
-    * `gLeOGMCN358UBf2Qk9cWCQl.uvf` (dir)
-1. for each subdirectory, determine node type
-    * `FHTa55bHsUfVDbEb0gTL9hZ8nho.uvf` denotes a dir (contains `dir.uvf`)
+    * `FHTa55bHsUfVDbEb0gTL9hZ8nho.uvf` (directory)
+    * `gLeOGMCN358UBf2Qk9cWCQl.uvf` (directory)
+1. for each `*.uvf/` directory, determine the node type
+    * `FHTa55bHsUfVDbEb0gTL9hZ8nho.uvf` denotes a directory (contains `dir.uvf`)
     * `gLeOGMCN358UBf2Qk9cWCQl.uvf` denotes a symlink (contains `symlink.uvf`)
 1. strip file extension and decrypt file names
     * `File.txt`
@@ -184,7 +184,7 @@ Thus, for a given cleartext directory structure like this...
 
 1. read seed and decrypt `d/BZ/R4VZSS5PEF7TU3PMFIMON5GJRNBDWA/FHTa55bHsUfVDbEb0gTL9hZ8nho.uvf/dir.uvf`
 1. read `dirId` from said file and compute ciphertext path -> `d/FC/ZKZRLZUODUUYTYA4457CSBPZXB5A77`
-1. Repeat dir listing procedure for `d/FC/ZKZRLZUODUUYTYA4457CSBPZXB5A77`
+1. Repeat the directory listing procedure for `d/FC/ZKZRLZUODUUYTYA4457CSBPZXB5A77`
 
 #### Read target of `/Symlink`:
 
@@ -227,7 +227,7 @@ flowchart TD
         csprng32 --> randomDirId[/random dirId/]
         csprng32["csprng(32)"]
 
-        kdfRootDirId["kdf(initialSeed,32,'rootDirId')"]
+        kdfRootDirId["kdf(seeds[initialSeed],32,'rootDirId')"]
         kdfRootDirId --> rootDirId[/root dirId/]
 
         readDirId["read dirId from dir.uvf"]
@@ -259,9 +259,9 @@ flowchart TD
    directorySeed -->|secret:| kdfSiv
    kdfSiv["kdf(secret,64,'siv')"]
    kdfSiv --> sivKey@{ shape: odd, label: "sivKey" }
-   sivKey -->|sivKey:| aesSiv
+   sivKey -->|key:| aesSiv
    parentDirId[/parentDirId/] -->|ad:| aesSiv
-   clearTextName[/clearTextName/] -->|secret:| aesSiv
+   cleartextName[/cleartextName/] -->|cleartext:| aesSiv
    aesSiv --> base64Url
    base64Url --> appendFileExt["append '.uvf'"]
    appendFileExt --> ciphertextName[/ciphertextName/]
@@ -277,7 +277,7 @@ These rules apply in addition to the general [Implementation Notes](../implement
 
 * **Canonical decoding.** When decoding a ciphertext name, the base64url decoder MUST reject padding characters, characters outside the base64url alphabet, and non-zero trailing bits, so that every ciphertext has exactly one encoded representation and the file system's name uniqueness applies to it.
 * **Directory metadata.** A `dir.uvf` whose cleartext is not exactly 32 bytes long MUST be rejected.
-* **Node type.** A ciphertext directory containing both `dir.uvf` and `symlink.uvf`, or neither, MUST be treated as invalid.
+* **Node type.** A `*.uvf/` directory containing both `dir.uvf` and `symlink.uvf`, or neither, MUST be rejected.
 * **Metadata copies.** During traversal, only the `dir.uvf` copy within the parent directory is used. When recovering from the copy within the child directory, an application MUST verify that the [path derived](#mapping-directory-ids-to-paths) from the recovered seed and `dirId` equals the path the copy was found under.
 
 ## Security Considerations
@@ -287,4 +287,4 @@ These considerations apply in addition to the general [Threat Model and Security
 * **Primitives.** AES-SIV with two 256-bit AES keys and HMAC-SHA256, both leaving roughly 128-bit security against Grover's algorithm.
 * **Determinism and parent binding.** AES-SIV is deterministic, so equal names within one directory produce equal ciphertext names (see [Metadata leakage](../security-considerations.md#metadata-leakage)). Using the parent `dirId` as associated data binds each name to its directory.
 * **Name length.** Unpadded base64url maps ciphertext length to byte length one-to-one, so the exact UTF-8 byte length of a cleartext name is recoverable from its ciphertext name.
-* **Directory paths.** The directory path is a keyed HMAC of the `dirId` truncated to 160 bits; it cannot be linked to a `dirId` without the `hmacKey`. Truncation to 160 bits keeps the probability of two directories colliding on the same path negligible (birthday paradox: 2^-80) while shortening the resulting path.
+* **Directory paths.** The directory path is a keyed HMAC of the `dirId` truncated to 160 bits; it cannot be linked to a `dirId` without the `hmacKey`. Truncation to 160 bits keeps the probability of two directories colliding on the same path negligible (birthday paradox: $2^{-80}$) while shortening the resulting path.
