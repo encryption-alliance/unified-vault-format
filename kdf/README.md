@@ -6,14 +6,14 @@ The KDF is used to
 3. deterministically derive other high-entropy data such as salts or IVs
 
 > [!WARNING]
-> The KDFs listed below MAY be unsuitable for low-entropy inputs and MUST NOT be hard to compute. Therefore they must only be used for the aforementioned intended use cases, where the input is guaranteed to be a high-entropy, uniformly random secret key.
+> The KDFs listed below are fast by design and therefore unsuitable for low-entropy inputs such as passwords. They MUST only be used for the aforementioned use cases, where the input is guaranteed to be a high-entropy, uniformly random secret key.
 
 ## Usage
 
 In the context of this specification `kdf()` is a ternary function with the following three parameters:
-* an input key
-* an output length in bytes
-* an optional context
+* `secret`: an input key
+* `len`: an output length in bytes
+* `context`: a context
 
 Other parameters, such as the internally used hash function, are constant and defined during vault creation.
 
@@ -36,9 +36,9 @@ The KDF for a given vault is specified by the `kdf` payload member of its [vault
 
 | ID          | Description                       |
 |-------------|-----------------------------------|
-| HKDF-SHA512 | HKDF as defined in [RFC 5869](https://datatracker.ietf.org/doc/html/rfc5869) using SHA512, <br/> salted by the `kdfSalt` value defined in the [vault metadata file](../vault-metadata/README.md#encrypted-content) |
+| HKDF-SHA512 | HKDF as defined in [RFC 5869](https://datatracker.ietf.org/doc/html/rfc5869) using SHA-512, <br/> salted by the `kdfSalt` value defined in the [vault metadata file](../vault-metadata/README.md#encrypted-payload) |
 
 > [!NOTE]
-> Future versions of this standard might add further KDFs or deprecate existing ones.
+> Future versions of this specification might add further KDFs or deprecate existing ones.
 > 
-> When such a future KDF doesn't support a context, it shall be appended to the salt. When it doesn't support a salt, the salt shall be appended to the input key.
+> When such a future KDF doesn't support a context, it MUST be appended to the salt. When it doesn't support a salt, the salt MUST be appended to the input key.

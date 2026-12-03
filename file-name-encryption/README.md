@@ -1,10 +1,10 @@
 # File Name Encryption
 
-## Approved File Name Formats
+## Approved Name Encryption Formats
 
-File name formats are specified by the [vault metadata file](../vault-metadata/README.md) in its `nameFormat` payload member.
+Name encryption formats are specified by the [vault metadata file](../vault-metadata/README.md) in its `nameFormat` payload member.
 
-This is an exhaustive list of file name formats that have been defined in this version of the specification and MUST be supported by conforming applications:
+This is an exhaustive list of name encryption formats that have been defined in this version of the specification and MUST be supported by conforming applications:
 
 | Format ID | Description | Properties | Restrictions |
 |---|---|---|---|
@@ -17,18 +17,18 @@ A cleartext node is one of the following types:
 | Node type | Cleartext | Encrypted representation |
 |---|---|---|
 | regular file | content | an encrypted file, see [file content encryption](../file-content-encryption/README.md) |
-| directory | its children | defined by the name format, typically including a directory metadata object |
-| symlink | its target | defined by the name format, typically a symlink metadata object holding the target |
+| directory | its children | defined by the name encryption format, typically including a directory metadata object |
+| symlink | its target | defined by the name encryption format, typically a symlink metadata object holding the target |
 
-A name format defines how directories and symlinks are represented in the ciphertext structure and which metadata objects it stores for them. Such metadata objects MUST be encrypted using the vault's content encryption format, with the header key derived for the respective node type (see [General requirements](../file-content-encryption/README.md#general-requirements) of file content encryption).
+A name encryption format defines how directories and symlinks are represented in the ciphertext structure and which metadata objects it stores for them. Such metadata objects MUST be encrypted using the vault's content encryption format, with the header key derived for the respective node type (see [General requirements](../file-content-encryption/README.md#general-requirements) of file content encryption).
 
 ## General requirements
 
-All current and future formats must fulfil the following requirements:
+All current and future formats MUST fulfil the following requirements:
 
-* A format **MUST** be deterministic: the same cleartext name, parent `dirId` and seed **MUST** always yield the same ciphertext name.
+* A format MUST be deterministic: the same cleartext name, parent `dirId` and seed MUST always yield the same ciphertext name.
   This is required for stable lookup, O(1) file-system collision detection, version restoration and efficient directory listing.
-* A format **MUST** bind the ciphertext name to the parent `dirId`, so that a name cannot be moved to another directory undetected.
+* A format MUST bind the ciphertext name to the parent `dirId`, so that a name cannot be moved to another directory undetected.
 
 ## Validation of Decrypted Names and Symlink Targets
 
@@ -37,7 +37,7 @@ Decrypted names and symlink targets are untrusted input: another recipient of a 
 ## Possible Future Formats
 
 > [!NOTE]
-> Future versions of this standard might add further formats or deprecate existing ones. Existing formats MUST NOT be changed while keeping the same ID, though.
+> Future versions of this specification might add further formats or deprecate existing ones. Existing formats MUST NOT be changed while keeping the same ID, though.
 
 | Format ID | Description | Properties | Restrictions |
 |---|---|---|---|
