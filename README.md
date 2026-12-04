@@ -27,6 +27,13 @@ The standardization process is supported by some well-known FOSS products that s
 ## Conventions
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY in this specification are to be interpreted as described in BCP 14 ([RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119), [RFC 8174](https://datatracker.ietf.org/doc/html/rfc8174)) when, and only when, they appear in all capitals.
 
+## Specification
+* [Vault Metadata](vault-metadata/README.md)
+* [Key Derivation](kdf/README.md)
+* [File Content Encryption](file-content-encryption/README.md)
+* [File Name Encryption](file-name-encryption/README.md)
+* [File Name Shortening](file-name-shortening/README.md) (optional): a cryptography-free middleware between name encryption and storage, which keeps stored names short. It can be combined with any file name encryption format whose names do not use the [reserved suffixes](file-name-shortening/README.md#implementation-notes)
+
 ## Contribute
 * :memo: Read about the [Design Requirements](Requirements.md)
 * :lock: Read the [Threat Model and Security Considerations](security-considerations.md)
