@@ -1,6 +1,6 @@
 {
-  "description": "Test vectors of the Unified Vault Format, spec version 1. Binary values are hex-encoded unless stated otherwise. See README.md.",
-  "specVersion": 1,
+  "description": "Test vectors of the Unified Vault Format, spec version 2. Binary values are hex-encoded unless stated otherwise. See README.md.",
+  "specVersion": 2,
   "vaultMetadata": {
     "file": "vault/vault.uvf",
     "kid": "com.example.vaultpassword",
@@ -12,7 +12,7 @@
       "crit": [
         "uvf.spec.version"
       ],
-      "uvf.spec.version": 1
+      "uvf.spec.version": 2
     },
     "payload": {
       "fileFormat": "AES-256-GCM-32k",
@@ -26,6 +26,7 @@
       "latestSeed": "HDZU2w",
       "kdf": "HKDF-SHA512",
       "kdfSalt": "ABEiM0RVZneImaq7zN3u___u3cy7qpmId2ZVRDMiEQA",
+      "nameShorteningThreshold": 100,
       "recipientDetails": {
         "com.example.vaultpassword": {
           "alg": "PBES2-HS512+A256KW"
@@ -104,6 +105,15 @@
       "truncatedHash": "19de30a094747e27159a6ab2ebf27b5aaff2fc5e",
       "dirIdString": "DHPDBIEUOR7COFM2NKZOX4T3LKX7F7C6",
       "dirPath": "d/DH/PDBIEUOR7COFM2NKZOX4T3LKX7F7C6"
+    },
+    {
+      "cleartextPath": "/A directory with a name that exceeds the shortening threshold",
+      "seedId": "1c3654db",
+      "dirId": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+      "dirIdHash": "d2ee0d8ce455f350dfed0f1ec20d2bd0998efa8e74164b2369f7ee377569fddc",
+      "truncatedHash": "d2ee0d8ce455f350dfed0f1ec20d2bd0998efa8e",
+      "dirIdString": "2LXA3DHEKXZVBX7NB4PMEDJL2CMY56UO",
+      "dirPath": "d/2L/XA3DHEKXZVBX7NB4PMEDJL2CMY56UO"
     }
   ],
   "names": [
@@ -115,7 +125,10 @@
       "cleartextName": "File.txt",
       "cleartextNameUtf8": "46696c652e747874",
       "ciphertext": "30295845b579aaa73a708c98705fa137f3fb82e24619f201",
-      "ciphertextName": "MClYRbV5qqc6cIyYcF-hN_P7guJGGfIB.uvf"
+      "ciphertextName": "MClYRbV5qqc6cIyYcF-hN_P7guJGGfIB.uvf",
+      "ciphertextNameLength": 36,
+      "shortened": false,
+      "storedName": "MClYRbV5qqc6cIyYcF-hN_P7guJGGfIB.uvf"
     },
     {
       "parent": "/",
@@ -125,7 +138,10 @@
       "cleartextName": "Symlink",
       "cleartextNameUtf8": "53796d6c696e6b",
       "ciphertext": "344869e8ccf864638ead9833176424dd78263a71e6bef8",
-      "ciphertextName": "NEhp6Mz4ZGOOrZgzF2Qk3XgmOnHmvvg.uvf"
+      "ciphertextName": "NEhp6Mz4ZGOOrZgzF2Qk3XgmOnHmvvg.uvf",
+      "ciphertextNameLength": 35,
+      "shortened": false,
+      "storedName": "NEhp6Mz4ZGOOrZgzF2Qk3XgmOnHmvvg.uvf"
     },
     {
       "parent": "/",
@@ -135,7 +151,10 @@
       "cleartextName": "Subdirectory",
       "cleartextNameUtf8": "5375626469726563746f7279",
       "ciphertext": "28db633958bb81e06ff5de596b4f5970579f5f071c69797dda5dab81",
-      "ciphertextName": "KNtjOVi7geBv9d5Za09ZcFefXwccaXl92l2rgQ.uvf"
+      "ciphertextName": "KNtjOVi7geBv9d5Za09ZcFefXwccaXl92l2rgQ.uvf",
+      "ciphertextNameLength": 42,
+      "shortened": false,
+      "storedName": "KNtjOVi7geBv9d5Za09ZcFefXwccaXl92l2rgQ.uvf"
     },
     {
       "parent": "/Subdirectory",
@@ -145,7 +164,10 @@
       "cleartextName": "0.bin",
       "cleartextNameUtf8": "302e62696e",
       "ciphertext": "4f36e92f33c2464219ea79dc8e3ccf01bf690f9e57",
-      "ciphertextName": "TzbpLzPCRkIZ6nncjjzPAb9pD55X.uvf"
+      "ciphertextName": "TzbpLzPCRkIZ6nncjjzPAb9pD55X.uvf",
+      "ciphertextNameLength": 32,
+      "shortened": false,
+      "storedName": "TzbpLzPCRkIZ6nncjjzPAb9pD55X.uvf"
     },
     {
       "parent": "/Subdirectory",
@@ -155,7 +177,10 @@
       "cleartextName": "32740.bin",
       "cleartextNameUtf8": "33323734302e62696e",
       "ciphertext": "fe98ea9fc355c936caca7885e7d46714b0c2d8c220b6fdc8c8",
-      "ciphertextName": "_pjqn8NVyTbKyniF59RnFLDC2MIgtv3IyA.uvf"
+      "ciphertextName": "_pjqn8NVyTbKyniF59RnFLDC2MIgtv3IyA.uvf",
+      "ciphertextNameLength": 38,
+      "shortened": false,
+      "storedName": "_pjqn8NVyTbKyniF59RnFLDC2MIgtv3IyA.uvf"
     },
     {
       "parent": "/Subdirectory",
@@ -165,7 +190,10 @@
       "cleartextName": "32741.bin",
       "cleartextNameUtf8": "33323734312e62696e",
       "ciphertext": "eb0056cc6e4739f66f9b8394967f2668c35eaa1ff2969ad0ef",
-      "ciphertextName": "6wBWzG5HOfZvm4OUln8maMNeqh_ylprQ7w.uvf"
+      "ciphertextName": "6wBWzG5HOfZvm4OUln8maMNeqh_ylprQ7w.uvf",
+      "ciphertextNameLength": 38,
+      "shortened": false,
+      "storedName": "6wBWzG5HOfZvm4OUln8maMNeqh_ylprQ7w.uvf"
     },
     {
       "parent": "/",
@@ -175,7 +203,10 @@
       "cleartextName": "Caf\u00e9.txt",
       "cleartextNameUtf8": "436166c3a92e747874",
       "ciphertext": "7df78ea2136bb2415da4995d5d72172d314425ce46f495d174",
-      "ciphertextName": "ffeOohNrskFdpJldXXIXLTFEJc5G9JXRdA.uvf"
+      "ciphertextName": "ffeOohNrskFdpJldXXIXLTFEJc5G9JXRdA.uvf",
+      "ciphertextNameLength": 38,
+      "shortened": false,
+      "storedName": "ffeOohNrskFdpJldXXIXLTFEJc5G9JXRdA.uvf"
     },
     {
       "parent": "/",
@@ -185,7 +216,10 @@
       "cleartextName": "Rotated",
       "cleartextNameUtf8": "526f7461746564",
       "ciphertext": "40a6fbd97f683a5ab81433d96e57920030f55e493f08cb",
-      "ciphertextName": "QKb72X9oOlq4FDPZbleSADD1Xkk_CMs.uvf"
+      "ciphertextName": "QKb72X9oOlq4FDPZbleSADD1Xkk_CMs.uvf",
+      "ciphertextNameLength": 35,
+      "shortened": false,
+      "storedName": "QKb72X9oOlq4FDPZbleSADD1Xkk_CMs.uvf"
     },
     {
       "parent": "/Rotated",
@@ -195,7 +229,10 @@
       "cleartextName": "File.txt",
       "cleartextNameUtf8": "46696c652e747874",
       "ciphertext": "21b8102fb7e8b0c8cde5511a61f8c50c5ad025cbb0910e1b",
-      "ciphertextName": "IbgQL7fosMjN5VEaYfjFDFrQJcuwkQ4b.uvf"
+      "ciphertextName": "IbgQL7fosMjN5VEaYfjFDFrQJcuwkQ4b.uvf",
+      "ciphertextNameLength": 36,
+      "shortened": false,
+      "storedName": "IbgQL7fosMjN5VEaYfjFDFrQJcuwkQ4b.uvf"
     },
     {
       "parent": "/",
@@ -205,7 +242,69 @@
       "cleartextName": "Latest.txt",
       "cleartextNameUtf8": "4c61746573742e747874",
       "ciphertext": "064096001cdbd96723e8b0f47f102f40c356ee04badd4f2fa892",
-      "ciphertextName": "BkCWABzb2Wcj6LD0fxAvQMNW7gS63U8vqJI.uvf"
+      "ciphertextName": "BkCWABzb2Wcj6LD0fxAvQMNW7gS63U8vqJI.uvf",
+      "ciphertextNameLength": 39,
+      "shortened": false,
+      "storedName": "BkCWABzb2Wcj6LD0fxAvQMNW7gS63U8vqJI.uvf"
+    },
+    {
+      "parent": "/",
+      "seedId": "1381cd72",
+      "parentDirId": "bfacceba0258dd71e0dfb04ce4df0f79af2e169f613b0a370bee05f28e8f8ef5",
+      "input": "A directory with a name that exceeds the shortening threshold",
+      "cleartextName": "A directory with a name that exceeds the shortening threshold",
+      "cleartextNameUtf8": "41206469726563746f727920776974682061206e616d6520746861742065786365656473207468652073686f7274656e696e67207468726573686f6c64",
+      "ciphertext": "915380153c2992e80e8e15ded0c6ddea6a0a1c0ec4a036c18caa7735cc8c28d0ae2a50df9ca392bc71269d38a5cf38944ad2f0513a5a1b50d446752837951a56a6820e448d715fdfcc63607d03",
+      "ciphertextName": "kVOAFTwpkugOjhXe0Mbd6moKHA7EoDbBjKp3NcyMKNCuKlDfnKOSvHEmnTilzziUStLwUTpaG1DURnUoN5UaVqaCDkSNcV_fzGNgfQM.uvf",
+      "ciphertextNameLength": 107,
+      "shortened": true,
+      "storedName": "C3W7G3JVKCVVXKGFTI4A4TLE46WXQHPJ.shortened.uvf",
+      "nameHash": "C3W7G3JVKCVVXKGFTI4A4TLE46WXQHPJ",
+      "sidecarName": "C3W7G3JVKCVVXKGFTI4A4TLE46WXQHPJ.original.uvf"
+    },
+    {
+      "parent": "/A directory with a name that exceeds the shortening threshold",
+      "seedId": "1c3654db",
+      "parentDirId": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+      "input": "A file with a name that exceeds the shortening threshold.txt",
+      "cleartextName": "A file with a name that exceeds the shortening threshold.txt",
+      "cleartextNameUtf8": "412066696c6520776974682061206e616d6520746861742065786365656473207468652073686f7274656e696e67207468726573686f6c642e747874",
+      "ciphertext": "d998e89d2ec65ff32a2fbf33b773c726f8a48770d31ec3499ccf9ebcf1fa4ce889a0e37ed7aaf32c4f3da3c3a5459ae3d97474d560d187a58a53674e263b06e2619517e756d8ba4eb94263c3",
+      "ciphertextName": "2ZjonS7GX_MqL78zt3PHJvikh3DTHsNJnM-evPH6TOiJoON-16rzLE89o8OlRZrj2XR01WDRh6WKU2dOJjsG4mGVF-dW2LpOuUJjww.uvf",
+      "ciphertextNameLength": 106,
+      "shortened": true,
+      "storedName": "L6MSU46QT7Y6U3YVLRXUATMOKTAUIKWN.shortened.uvf",
+      "nameHash": "L6MSU46QT7Y6U3YVLRXUATMOKTAUIKWN",
+      "sidecarName": "L6MSU46QT7Y6U3YVLRXUATMOKTAUIKWN.original.uvf"
+    },
+    {
+      "parent": "/A directory with a name that exceeds the shortening threshold",
+      "seedId": "1c3654db",
+      "parentDirId": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+      "input": "A symlink with a name that exceeds the shortening threshold",
+      "cleartextName": "A symlink with a name that exceeds the shortening threshold",
+      "cleartextNameUtf8": "412073796d6c696e6b20776974682061206e616d6520746861742065786365656473207468652073686f7274656e696e67207468726573686f6c64",
+      "ciphertext": "231bb1014633d5298ab0d738f5ffc5228962261161267c18310ef3f3ed9bfa616f897e4e492cd665a04e1a333bf91e12d2d208d7537e96b08ff139f6708e6fc83bc047d539f759f028b3d0",
+      "ciphertextName": "IxuxAUYz1SmKsNc49f_FIoliJhFhJnwYMQ7z8-2b-mFviX5OSSzWZaBOGjM7-R4S0tII11N-lrCP8Tn2cI5vyDvAR9U591nwKLPQ.uvf",
+      "ciphertextNameLength": 104,
+      "shortened": true,
+      "storedName": "FUBGXDDVVXT2MUT3L6TZIC6GBMJUG22Q.shortened.uvf",
+      "nameHash": "FUBGXDDVVXT2MUT3L6TZIC6GBMJUG22Q",
+      "sidecarName": "FUBGXDDVVXT2MUT3L6TZIC6GBMJUG22Q.original.uvf"
+    }
+  ],
+  "sidecars": [
+    {
+      "file": "vault/d/LV/LAGO4PPRKCJ4PYTKUCD4XDORWZAGFJ/C3W7G3JVKCVVXKGFTI4A4TLE46WXQHPJ.original.uvf",
+      "content": "kVOAFTwpkugOjhXe0Mbd6moKHA7EoDbBjKp3NcyMKNCuKlDfnKOSvHEmnTilzziUStLwUTpaG1DURnUoN5UaVqaCDkSNcV_fzGNgfQM.uvf"
+    },
+    {
+      "file": "vault/d/2L/XA3DHEKXZVBX7NB4PMEDJL2CMY56UO/L6MSU46QT7Y6U3YVLRXUATMOKTAUIKWN.original.uvf",
+      "content": "2ZjonS7GX_MqL78zt3PHJvikh3DTHsNJnM-evPH6TOiJoON-16rzLE89o8OlRZrj2XR01WDRh6WKU2dOJjsG4mGVF-dW2LpOuUJjww.uvf"
+    },
+    {
+      "file": "vault/d/2L/XA3DHEKXZVBX7NB4PMEDJL2CMY56UO/FUBGXDDVVXT2MUT3L6TZIC6GBMJUG22Q.original.uvf",
+      "content": "IxuxAUYz1SmKsNc49f_FIoliJhFhJnwYMQ7z8-2b-mFviX5OSSzWZaBOGjM7-R4S0tII11N-lrCP8Tn2cI5vyDvAR9U591nwKLPQ.uvf"
     }
   ],
   "objects": [
@@ -217,12 +316,12 @@
       "seedId": "1381cd72",
       "kdfContext": "dirHeader",
       "headerKey": "014f43b5f9e30023761396eff50c507ed4d0f4bae95ca7ba0b44e5b2dafcf210",
-      "generalHeaderFields": "757666011381cd72",
+      "generalHeaderFields": "757666021381cd72",
       "headerNonce": "010101010101010101010101",
       "fileContentKey": "0101010101010101010101010101010101010101010101010101010101010101",
       "encryptedFileContentKey": "026745a88b0d28ea64a9cb670b20c9cc692edfb41ce82c25fac924c09c2e0982",
-      "tag": "9f0efa96a23edbd35994db719ba66389",
-      "header": "757666011381cd72010101010101010101010101026745a88b0d28ea64a9cb670b20c9cc692edfb41ce82c25fac924c09c2e09829f0efa96a23edbd35994db719ba66389",
+      "tag": "7025f4e55e3bb1f1e030b5dc91e1ce65",
+      "header": "757666021381cd72010101010101010101010101026745a88b0d28ea64a9cb670b20c9cc692edfb41ce82c25fac924c09c2e09827025f4e55e3bb1f1e030b5dc91e1ce65",
       "cleartextLength": 32,
       "cleartextSha256": "2591c6cdb1dea6749f26bc71363fb04e778c6c984c8b6e069d79798c84324e7c",
       "blocks": [
@@ -237,9 +336,9 @@
         }
       ],
       "ciphertextLength": 128,
-      "ciphertextSha256": "b9c56c29b9ab60f501c64d9f16ff9ee7d255bb75ee626fc865be15840d928859",
+      "ciphertextSha256": "c551073d09e06fb96f6558c5d78d0c61a091271df71bbfa24d5a8a739aef4df5",
       "cleartext": "bfacceba0258dd71e0dfb04ce4df0f79af2e169f613b0a370bee05f28e8f8ef5",
-      "ciphertext": "757666011381cd72010101010101010101010101026745a88b0d28ea64a9cb670b20c9cc692edfb41ce82c25fac924c09c2e09829f0efa96a23edbd35994db719ba6638901010101010101010000000062be8aa2030c369f734bf94226c48aaceea76eb7dfcd3fc30ebf11e897811d5ffc456ee62591dc77204f125fb75314ff"
+      "ciphertext": "757666021381cd72010101010101010101010101026745a88b0d28ea64a9cb670b20c9cc692edfb41ce82c25fac924c09c2e09827025f4e55e3bb1f1e030b5dc91e1ce6501010101010101010000000062be8aa2030c369f734bf94226c48aaceea76eb7dfcd3fc30ebf11e897811d5ffc456ee62591dc77204f125fb75314ff"
     },
     {
       "number": 2,
@@ -249,12 +348,12 @@
       "seedId": "1381cd72",
       "kdfContext": "fileHeader",
       "headerKey": "b667fd4b67738f08d8a2fccf86535375776d0cceed715c25b35abc3ddedc9281",
-      "generalHeaderFields": "757666011381cd72",
+      "generalHeaderFields": "757666021381cd72",
       "headerNonce": "020202020202020202020202",
       "fileContentKey": "0202020202020202020202020202020202020202020202020202020202020202",
       "encryptedFileContentKey": "fbafbfa9950abef1a30a239758a74563d361ce7af854b2cdc350afe0be786820",
-      "tag": "eab3dc7bd3e1fd14aa40c5a42150e41c",
-      "header": "757666011381cd72020202020202020202020202fbafbfa9950abef1a30a239758a74563d361ce7af854b2cdc350afe0be786820eab3dc7bd3e1fd14aa40c5a42150e41c",
+      "tag": "36ecf8b4bdcf609345f611912f58ce77",
+      "header": "757666021381cd72020202020202020202020202fbafbfa9950abef1a30a239758a74563d361ce7af854b2cdc350afe0be78682036ecf8b4bdcf609345f611912f58ce77",
       "cleartextLength": 13,
       "cleartextSha256": "dffd6021bb2bd5b0af676290809ec3a53191dd81c7f70a4b28688a362182986f",
       "blocks": [
@@ -269,9 +368,9 @@
         }
       ],
       "ciphertextLength": 109,
-      "ciphertextSha256": "0880757d9bf36111d170e8fe94c114c717df16b9d21cc77756d4a2bd81ade617",
+      "ciphertextSha256": "fdc37805c643491362ff3d0e7de577476d0e741256cbd8f0be8bdf0b0beb5092",
       "cleartext": "48656c6c6f2c20576f726c6421",
-      "ciphertext": "757666011381cd72020202020202020202020202fbafbfa9950abef1a30a239758a74563d361ce7af854b2cdc350afe0be786820eab3dc7bd3e1fd14aa40c5a42150e41c020202020202020200000000d53533065362a7b1e5ec737866545dce0702a73474dd02601c750d2d00"
+      "ciphertext": "757666021381cd72020202020202020202020202fbafbfa9950abef1a30a239758a74563d361ce7af854b2cdc350afe0be78682036ecf8b4bdcf609345f611912f58ce77020202020202020200000000d53533065362a7b1e5ec737866545dce0702a73474dd02601c750d2d00"
     },
     {
       "number": 3,
@@ -281,12 +380,12 @@
       "seedId": "1381cd72",
       "kdfContext": "symlinkHeader",
       "headerKey": "3b2a26f665e819168d86f82590b6fae329328bf23f09bd0c430e7866b5d5b07e",
-      "generalHeaderFields": "757666011381cd72",
+      "generalHeaderFields": "757666021381cd72",
       "headerNonce": "030303030303030303030303",
       "fileContentKey": "0303030303030303030303030303030303030303030303030303030303030303",
       "encryptedFileContentKey": "a1f6ba5417df0543173726c4a6104221a6cc03a1c6685f211e9220e152141a35",
-      "tag": "b027066cb7a1375c4128e120693b4850",
-      "header": "757666011381cd72030303030303030303030303a1f6ba5417df0543173726c4a6104221a6cc03a1c6685f211e9220e152141a35b027066cb7a1375c4128e120693b4850",
+      "tag": "3c16decf68813fd183b2d0d5d07ec013",
+      "header": "757666021381cd72030303030303030303030303a1f6ba5417df0543173726c4a6104221a6cc03a1c6685f211e9220e152141a353c16decf68813fd183b2d0d5d07ec013",
       "cleartextLength": 8,
       "cleartextSha256": "3cc9ce89bc573c44d1771b11e8b20406db2927b959e8f90a671ebec16eaa352c",
       "blocks": [
@@ -301,9 +400,9 @@
         }
       ],
       "ciphertextLength": 104,
-      "ciphertextSha256": "70165a2b889300117a52bf8cba7389c54c719fc574e685c315f679c7d7b51d28",
+      "ciphertextSha256": "17473f921751f2191941d901b3d979997ce508eba60eefc0df38fd719cfcb66d",
       "cleartext": "46696c652e747874",
-      "ciphertext": "757666011381cd72030303030303030303030303a1f6ba5417df0543173726c4a6104221a6cc03a1c6685f211e9220e152141a35b027066cb7a1375c4128e120693b4850030303030303030300000000924d9a840ec3ad5ec97fee895a51b947ae7af1de2b4a85be"
+      "ciphertext": "757666021381cd72030303030303030303030303a1f6ba5417df0543173726c4a6104221a6cc03a1c6685f211e9220e152141a353c16decf68813fd183b2d0d5d07ec013030303030303030300000000924d9a840ec3ad5ec97fee895a51b947ae7af1de2b4a85be"
     },
     {
       "number": 4,
@@ -313,12 +412,12 @@
       "seedId": "1381cd72",
       "kdfContext": "dirHeader",
       "headerKey": "014f43b5f9e30023761396eff50c507ed4d0f4bae95ca7ba0b44e5b2dafcf210",
-      "generalHeaderFields": "757666011381cd72",
+      "generalHeaderFields": "757666021381cd72",
       "headerNonce": "040404040404040404040404",
       "fileContentKey": "0404040404040404040404040404040404040404040404040404040404040404",
       "encryptedFileContentKey": "28f261c8338d150f21dbe955c815e595891f1fcc7f66335ef99c8ab265b872d9",
-      "tag": "1c30035b2c013bc204a68cf49ffd29b5",
-      "header": "757666011381cd7204040404040404040404040428f261c8338d150f21dbe955c815e595891f1fcc7f66335ef99c8ab265b872d91c30035b2c013bc204a68cf49ffd29b5",
+      "tag": "f31b0d28d00451e0bd02e25995ba8459",
+      "header": "757666021381cd7204040404040404040404040428f261c8338d150f21dbe955c815e595891f1fcc7f66335ef99c8ab265b872d9f31b0d28d00451e0bd02e25995ba8459",
       "cleartextLength": 32,
       "cleartextSha256": "4d8d274ff7e176af977a95a0055c8c5f3478d38640343a060cee893e56f39957",
       "blocks": [
@@ -333,9 +432,9 @@
         }
       ],
       "ciphertextLength": 128,
-      "ciphertextSha256": "2f811a0146c3dc65a6cfd43d02d85794d5878164972c6b3f03db09e4f0764e92",
+      "ciphertextSha256": "3b43dcc143a63ed467c156465e97897bbdf68eaa72cecb34d5d0efb9b460dfee",
       "cleartext": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
-      "ciphertext": "757666011381cd7204040404040404040404040428f261c8338d150f21dbe955c815e595891f1fcc7f66335ef99c8ab265b872d91c30035b2c013bc204a68cf49ffd29b5040404040404040400000000a1d1745653263a298785eafe002e576365caec3edb5de3cdb1b490642d940ec6bd996e2d2939857244ee3f8b3d5a9154"
+      "ciphertext": "757666021381cd7204040404040404040404040428f261c8338d150f21dbe955c815e595891f1fcc7f66335ef99c8ab265b872d9f31b0d28d00451e0bd02e25995ba8459040404040404040400000000a1d1745653263a298785eafe002e576365caec3edb5de3cdb1b490642d940ec6bd996e2d2939857244ee3f8b3d5a9154"
     },
     {
       "number": 5,
@@ -345,12 +444,12 @@
       "seedId": "1381cd72",
       "kdfContext": "dirHeader",
       "headerKey": "014f43b5f9e30023761396eff50c507ed4d0f4bae95ca7ba0b44e5b2dafcf210",
-      "generalHeaderFields": "757666011381cd72",
+      "generalHeaderFields": "757666021381cd72",
       "headerNonce": "050505050505050505050505",
       "fileContentKey": "0505050505050505050505050505050505050505050505050505050505050505",
       "encryptedFileContentKey": "7ee50f14a3decdcc312162d6e9da53fbb30f3628f79e9e704c762bed08a74eb0",
-      "tag": "ad43c5dafd141982e2122661cf6b0267",
-      "header": "757666011381cd720505050505050505050505057ee50f14a3decdcc312162d6e9da53fbb30f3628f79e9e704c762bed08a74eb0ad43c5dafd141982e2122661cf6b0267",
+      "tag": "4268cba9011173a05bb648ccc52caf8b",
+      "header": "757666021381cd720505050505050505050505057ee50f14a3decdcc312162d6e9da53fbb30f3628f79e9e704c762bed08a74eb04268cba9011173a05bb648ccc52caf8b",
       "cleartextLength": 32,
       "cleartextSha256": "4d8d274ff7e176af977a95a0055c8c5f3478d38640343a060cee893e56f39957",
       "blocks": [
@@ -365,9 +464,9 @@
         }
       ],
       "ciphertextLength": 128,
-      "ciphertextSha256": "d1fbf288acd77cf831ad051e6f23b7a91c9e6496e60178f734ed8797169bfea8",
+      "ciphertextSha256": "91538410749b034052075fded602a5db5dddd1030144bebc15d0ac6da637f382",
       "cleartext": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
-      "ciphertext": "757666011381cd720505050505050505050505057ee50f14a3decdcc312162d6e9da53fbb30f3628f79e9e704c762bed08a74eb0ad43c5dafd141982e2122661cf6b0267050505050505050500000000621160d4b4f4fe61c60cee058382eae8f14d5f8a4eacd7459a40b42a4ff2af1a5b2c5fe82f67821add5e0a870c7a4b1c"
+      "ciphertext": "757666021381cd720505050505050505050505057ee50f14a3decdcc312162d6e9da53fbb30f3628f79e9e704c762bed08a74eb04268cba9011173a05bb648ccc52caf8b050505050505050500000000621160d4b4f4fe61c60cee058382eae8f14d5f8a4eacd7459a40b42a4ff2af1a5b2c5fe82f67821add5e0a870c7a4b1c"
     },
     {
       "number": 6,
@@ -377,12 +476,12 @@
       "seedId": "1381cd72",
       "kdfContext": "fileHeader",
       "headerKey": "b667fd4b67738f08d8a2fccf86535375776d0cceed715c25b35abc3ddedc9281",
-      "generalHeaderFields": "757666011381cd72",
+      "generalHeaderFields": "757666021381cd72",
       "headerNonce": "060606060606060606060606",
       "fileContentKey": "0606060606060606060606060606060606060606060606060606060606060606",
       "encryptedFileContentKey": "0e750bb78f6265fe479dd66259ff87a75aa211dab2c8a59480a0712328e00a95",
-      "tag": "416952995af522a57e212b993d1de92e",
-      "header": "757666011381cd720606060606060606060606060e750bb78f6265fe479dd66259ff87a75aa211dab2c8a59480a0712328e00a95416952995af522a57e212b993d1de92e",
+      "tag": "9d36765634dbbf229197ffac3315c345",
+      "header": "757666021381cd720606060606060606060606060e750bb78f6265fe479dd66259ff87a75aa211dab2c8a59480a0712328e00a959d36765634dbbf229197ffac3315c345",
       "cleartextLength": 0,
       "cleartextSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "blocks": [
@@ -397,9 +496,9 @@
         }
       ],
       "ciphertextLength": 96,
-      "ciphertextSha256": "1f4a2f076ed9e97ca0bfa111b5c63d6d19cfdf3c8aef9cebbc8e2c2a8d28c4bc",
+      "ciphertextSha256": "06731bd08b829414e524d3f7c94184dd74c60fc1007454f16e3bec2c94ab69e6",
       "cleartext": "",
-      "ciphertext": "757666011381cd720606060606060606060606060e750bb78f6265fe479dd66259ff87a75aa211dab2c8a59480a0712328e00a95416952995af522a57e212b993d1de92e06060606060606060000000077c8df731c4ad56b9069bda0a668c237"
+      "ciphertext": "757666021381cd720606060606060606060606060e750bb78f6265fe479dd66259ff87a75aa211dab2c8a59480a0712328e00a959d36765634dbbf229197ffac3315c34506060606060606060000000077c8df731c4ad56b9069bda0a668c237"
     },
     {
       "number": 7,
@@ -409,12 +508,12 @@
       "seedId": "1381cd72",
       "kdfContext": "fileHeader",
       "headerKey": "b667fd4b67738f08d8a2fccf86535375776d0cceed715c25b35abc3ddedc9281",
-      "generalHeaderFields": "757666011381cd72",
+      "generalHeaderFields": "757666021381cd72",
       "headerNonce": "070707070707070707070707",
       "fileContentKey": "0707070707070707070707070707070707070707070707070707070707070707",
       "encryptedFileContentKey": "4423e487f3923310d9bcf7b8931f37df61da0c14d73d566c81ade7acbb5f2308",
-      "tag": "f5e3d85a470d2c34843775b4f9799713",
-      "header": "757666011381cd720707070707070707070707074423e487f3923310d9bcf7b8931f37df61da0c14d73d566c81ade7acbb5f2308f5e3d85a470d2c34843775b4f9799713",
+      "tag": "29bcfc952923b1b36b81a181f771bd78",
+      "header": "757666021381cd720707070707070707070707074423e487f3923310d9bcf7b8931f37df61da0c14d73d566c81ade7acbb5f230829bcfc952923b1b36b81a181f771bd78",
       "cleartextLength": 32740,
       "cleartextSha256": "801bbaeaa759d244aac13abeab92f1af8cfd3f596955dc20dda87489573cb189",
       "blocks": [
@@ -436,7 +535,7 @@
         }
       ],
       "ciphertextLength": 32864,
-      "ciphertextSha256": "e8eaf9ecf22a5b3f34928ac6ee5a27b579837fe2df359b82e8a3042687124dcf",
+      "ciphertextSha256": "c85867969f8b239d93c5d4a6a3945774b20fec256d3006d7e6819a923010c6af",
       "cleartextPattern": "byte[i] = i mod 251"
     },
     {
@@ -447,12 +546,12 @@
       "seedId": "1381cd72",
       "kdfContext": "fileHeader",
       "headerKey": "b667fd4b67738f08d8a2fccf86535375776d0cceed715c25b35abc3ddedc9281",
-      "generalHeaderFields": "757666011381cd72",
+      "generalHeaderFields": "757666021381cd72",
       "headerNonce": "080808080808080808080808",
       "fileContentKey": "0808080808080808080808080808080808080808080808080808080808080808",
       "encryptedFileContentKey": "3b175873deba50c575790510e221a0420119e9afc60d877f1d537af355998aaa",
-      "tag": "09b53518c972abdee548bded982d76b2",
-      "header": "757666011381cd720808080808080808080808083b175873deba50c575790510e221a0420119e9afc60d877f1d537af355998aaa09b53518c972abdee548bded982d76b2",
+      "tag": "d5ea11d7a75c36590afe69d896255cd9",
+      "header": "757666021381cd720808080808080808080808083b175873deba50c575790510e221a0420119e9afc60d877f1d537af355998aaad5ea11d7a75c36590afe69d896255cd9",
       "cleartextLength": 32741,
       "cleartextSha256": "e0a9c94eb164b9cc7e4785be7d56866e16df5d1b36efe1760296b5cd48b22dcf",
       "blocks": [
@@ -474,7 +573,7 @@
         }
       ],
       "ciphertextLength": 32865,
-      "ciphertextSha256": "51bd88781b2c215e0075ab6cd1895bd4961d6b701581ee61bd42f42eea90bf71",
+      "ciphertextSha256": "e91ddcb73d45fc2fb61e00da8b9f3a7b8d8700bb2bce565c4ef7a12ea6afa357",
       "cleartextPattern": "byte[i] = i mod 251"
     },
     {
@@ -485,12 +584,12 @@
       "seedId": "1381cd72",
       "kdfContext": "fileHeader",
       "headerKey": "b667fd4b67738f08d8a2fccf86535375776d0cceed715c25b35abc3ddedc9281",
-      "generalHeaderFields": "757666011381cd72",
+      "generalHeaderFields": "757666021381cd72",
       "headerNonce": "090909090909090909090909",
       "fileContentKey": "0909090909090909090909090909090909090909090909090909090909090909",
       "encryptedFileContentKey": "52344001d5581168b3e5d50a1f25377871e575587712dc357dec6db9916761ca",
-      "tag": "4a198049e558df0fb4a9de389f016336",
-      "header": "757666011381cd7209090909090909090909090952344001d5581168b3e5d50a1f25377871e575587712dc357dec6db9916761ca4a198049e558df0fb4a9de389f016336",
+      "tag": "9646a4868b7642885b1f0a0d9109495d",
+      "header": "757666021381cd7209090909090909090909090952344001d5581168b3e5d50a1f25377871e575587712dc357dec6db9916761ca9646a4868b7642885b1f0a0d9109495d",
       "cleartextLength": 17,
       "cleartextSha256": "6fab8500b136ecf4cd70293b87c34dd03d3d1ef62b8c4312082fc18a93e129b1",
       "blocks": [
@@ -505,9 +604,9 @@
         }
       ],
       "ciphertextLength": 113,
-      "ciphertextSha256": "2a1eeae8d8b2676f7f21bef07e3b1d8d1432c1bce441ebd2049733640a3bced8",
+      "ciphertextSha256": "671c6cfe52b6ffae108bd414ef224ff233dacaa6b52cdc3d718da0e474d935ed",
       "cleartext": "426f6e6a6f7572206c65206d6f6e646521",
-      "ciphertext": "757666011381cd7209090909090909090909090952344001d5581168b3e5d50a1f25377871e575587712dc357dec6db9916761ca4a198049e558df0fb4a9de389f01633609090909090909090000000049958a8a8783078b7509bdc0073872dd874100cc16657aca8e69bd79950de16069"
+      "ciphertext": "757666021381cd7209090909090909090909090952344001d5581168b3e5d50a1f25377871e575587712dc357dec6db9916761ca9646a4868b7642885b1f0a0d9109495d09090909090909090000000049958a8a8783078b7509bdc0073872dd874100cc16657aca8e69bd79950de16069"
     },
     {
       "number": 10,
@@ -517,12 +616,12 @@
       "seedId": "d1752862",
       "kdfContext": "dirHeader",
       "headerKey": "3816c79a1154de8e952e739858ecf1e2aeffb4b2cc3123d09d4e51478d22a03d",
-      "generalHeaderFields": "75766601d1752862",
+      "generalHeaderFields": "75766602d1752862",
       "headerNonce": "0a0a0a0a0a0a0a0a0a0a0a0a",
       "fileContentKey": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
       "encryptedFileContentKey": "057270b68f9441401800214d06bc03f5f816578386fbee2a6a58f2db51593e5c",
-      "tag": "a6dbddde1ec487097c43ca422864e2bd",
-      "header": "75766601d17528620a0a0a0a0a0a0a0a0a0a0a0a057270b68f9441401800214d06bc03f5f816578386fbee2a6a58f2db51593e5ca6dbddde1ec487097c43ca422864e2bd",
+      "tag": "e2eddff6fff440cbd609ad9b9447ab89",
+      "header": "75766602d17528620a0a0a0a0a0a0a0a0a0a0a0a057270b68f9441401800214d06bc03f5f816578386fbee2a6a58f2db51593e5ce2eddff6fff440cbd609ad9b9447ab89",
       "cleartextLength": 32,
       "cleartextSha256": "82d86408530b765e46ebf47807095027e807bc08674b0de77ee5ef2fae7d0492",
       "blocks": [
@@ -537,9 +636,9 @@
         }
       ],
       "ciphertextLength": 128,
-      "ciphertextSha256": "2a44b1faf409c04e117a19395e92beee5381f9c9973ef004651b51039963d957",
+      "ciphertextSha256": "781952a05497791477e0812918967216c4916d38f8deb02ea2dd4dab619d700f",
       "cleartext": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
-      "ciphertext": "75766601d17528620a0a0a0a0a0a0a0a0a0a0a0a057270b68f9441401800214d06bc03f5f816578386fbee2a6a58f2db51593e5ca6dbddde1ec487097c43ca422864e2bd0a0a0a0a0a0a0a0a00000000e7ba9f2f9d6c8787d6bf19b1b3593a6039a7772ada8184aa56409bf4ed7aedceac745f4dfa7d32a8567b490960b5a4f7"
+      "ciphertext": "75766602d17528620a0a0a0a0a0a0a0a0a0a0a0a057270b68f9441401800214d06bc03f5f816578386fbee2a6a58f2db51593e5ce2eddff6fff440cbd609ad9b9447ab890a0a0a0a0a0a0a0a00000000e7ba9f2f9d6c8787d6bf19b1b3593a6039a7772ada8184aa56409bf4ed7aedceac745f4dfa7d32a8567b490960b5a4f7"
     },
     {
       "number": 11,
@@ -549,12 +648,12 @@
       "seedId": "d1752862",
       "kdfContext": "dirHeader",
       "headerKey": "3816c79a1154de8e952e739858ecf1e2aeffb4b2cc3123d09d4e51478d22a03d",
-      "generalHeaderFields": "75766601d1752862",
+      "generalHeaderFields": "75766602d1752862",
       "headerNonce": "0b0b0b0b0b0b0b0b0b0b0b0b",
       "fileContentKey": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
       "encryptedFileContentKey": "6a518ff24a81d87b868a10a959b874507e8d8349829f2912795bb0379962cfb8",
-      "tag": "fc41fc7e7cd5dc8196bb6efb34416444",
-      "header": "75766601d17528620b0b0b0b0b0b0b0b0b0b0b0b6a518ff24a81d87b868a10a959b874507e8d8349829f2912795bb0379962cfb8fc41fc7e7cd5dc8196bb6efb34416444",
+      "tag": "b877fe569de51b433cf1092288622d70",
+      "header": "75766602d17528620b0b0b0b0b0b0b0b0b0b0b0b6a518ff24a81d87b868a10a959b874507e8d8349829f2912795bb0379962cfb8b877fe569de51b433cf1092288622d70",
       "cleartextLength": 32,
       "cleartextSha256": "82d86408530b765e46ebf47807095027e807bc08674b0de77ee5ef2fae7d0492",
       "blocks": [
@@ -569,9 +668,9 @@
         }
       ],
       "ciphertextLength": 128,
-      "ciphertextSha256": "cc27a109b5307bf1b89b8e70a731791b7138d5dd77cc019df18ab232a2e4d75a",
+      "ciphertextSha256": "1f426998d54129772c72e8d0615273b6dc928021953fbfae7f2d4b2c43ff33b4",
       "cleartext": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
-      "ciphertext": "75766601d17528620b0b0b0b0b0b0b0b0b0b0b0b6a518ff24a81d87b868a10a959b874507e8d8349829f2912795bb0379962cfb8fc41fc7e7cd5dc8196bb6efb344164440b0b0b0b0b0b0b0b00000000e74e5d7c4ae9038277da18c37f5f06b223d66b9dc8afbade77fd7e311b5d25c81bbb33ca2f4679df7913f9daec129227"
+      "ciphertext": "75766602d17528620b0b0b0b0b0b0b0b0b0b0b0b6a518ff24a81d87b868a10a959b874507e8d8349829f2912795bb0379962cfb8b877fe569de51b433cf1092288622d700b0b0b0b0b0b0b0b00000000e74e5d7c4ae9038277da18c37f5f06b223d66b9dc8afbade77fd7e311b5d25c81bbb33ca2f4679df7913f9daec129227"
     },
     {
       "number": 12,
@@ -581,12 +680,12 @@
       "seedId": "d1752862",
       "kdfContext": "fileHeader",
       "headerKey": "34ecd067cfb2f0a552f2e87ad04cf07b00b8f6eac87cc3aa9821ec330c93e264",
-      "generalHeaderFields": "75766601d1752862",
+      "generalHeaderFields": "75766602d1752862",
       "headerNonce": "0c0c0c0c0c0c0c0c0c0c0c0c",
       "fileContentKey": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
       "encryptedFileContentKey": "8e376a59f58975578bf6b79a45a7ead41f476e1ccb49a7948e0a46a188043ab8",
-      "tag": "69e71fc9bfd2de17abe8ced8ce5e4c27",
-      "header": "75766601d17528620c0c0c0c0c0c0c0c0c0c0c0c8e376a59f58975578bf6b79a45a7ead41f476e1ccb49a7948e0a46a188043ab869e71fc9bfd2de17abe8ced8ce5e4c27",
+      "tag": "8c2ba38271e4af6fa7070d7c35f5416d",
+      "header": "75766602d17528620c0c0c0c0c0c0c0c0c0c0c0c8e376a59f58975578bf6b79a45a7ead41f476e1ccb49a7948e0a46a188043ab88c2ba38271e4af6fa7070d7c35f5416d",
       "cleartextLength": 14,
       "cleartextSha256": "d65fe92cb4333741be05278e718ea85e1e116f4f1e507cba3862e3b14d76da0b",
       "blocks": [
@@ -601,9 +700,9 @@
         }
       ],
       "ciphertextLength": 110,
-      "ciphertextSha256": "aaabdc1d14b2f2a21d9a1e92006dd59420830298f6c540af4529a67158469c81",
+      "ciphertextSha256": "8d0c326da937e96eb047a048f68840b062b8ab81e5c146afe12c4d75b0edb950",
       "cleartext": "48656c6c6f2c2053656564203121",
-      "ciphertext": "75766601d17528620c0c0c0c0c0c0c0c0c0c0c0c8e376a59f58975578bf6b79a45a7ead41f476e1ccb49a7948e0a46a188043ab869e71fc9bfd2de17abe8ced8ce5e4c270c0c0c0c0c0c0c0c0000000053bb85804f9738eeb5b1b774c785c7b5d2543bb430d7119b384e9c44aa1b"
+      "ciphertext": "75766602d17528620c0c0c0c0c0c0c0c0c0c0c0c8e376a59f58975578bf6b79a45a7ead41f476e1ccb49a7948e0a46a188043ab88c2ba38271e4af6fa7070d7c35f5416d0c0c0c0c0c0c0c0c0000000053bb85804f9738eeb5b1b774c785c7b5d2543bb430d7119b384e9c44aa1b"
     },
     {
       "number": 13,
@@ -613,12 +712,12 @@
       "seedId": "1c3654db",
       "kdfContext": "fileHeader",
       "headerKey": "5fa32b880e3073fb3b79291c513f6fec34b7db32c0a80558b62c50f7551a5434",
-      "generalHeaderFields": "757666011c3654db",
+      "generalHeaderFields": "757666021c3654db",
       "headerNonce": "0d0d0d0d0d0d0d0d0d0d0d0d",
       "fileContentKey": "0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
       "encryptedFileContentKey": "46cb25b203c97ddaeb31c4202cc18b50088a994bbc9c16b88e4602e0616c6039",
-      "tag": "148a63ff11ec56639c7b3306231defe1",
-      "header": "757666011c3654db0d0d0d0d0d0d0d0d0d0d0d0d46cb25b203c97ddaeb31c4202cc18b50088a994bbc9c16b88e4602e0616c6039148a63ff11ec56639c7b3306231defe1",
+      "tag": "a955de7492c045fbf099946fa3ec6648",
+      "header": "757666021c3654db0d0d0d0d0d0d0d0d0d0d0d0d46cb25b203c97ddaeb31c4202cc18b50088a994bbc9c16b88e4602e0616c6039a955de7492c045fbf099946fa3ec6648",
       "cleartextLength": 14,
       "cleartextSha256": "1651fabe72682b3bf8a0f2398499f04de2f100c16c3797520c201d4116b0cc30",
       "blocks": [
@@ -633,9 +732,137 @@
         }
       ],
       "ciphertextLength": 110,
-      "ciphertextSha256": "088e68d4c47fa14b6bc9ffa5d0423ed9163f3fb180f04bb5e69111209a274006",
+      "ciphertextSha256": "08a47c8140cf454867f7d9cd5d0260bb88b264f8fca39d1f2f8cb7d0db7c04ac",
       "cleartext": "48656c6c6f2c2053656564203221",
-      "ciphertext": "757666011c3654db0d0d0d0d0d0d0d0d0d0d0d0d46cb25b203c97ddaeb31c4202cc18b50088a994bbc9c16b88e4602e0616c6039148a63ff11ec56639c7b3306231defe10d0d0d0d0d0d0d0d00000000cf403619396066f9dec0820fbe619827ce34f081b045ef9d2439b5ff788c"
+      "ciphertext": "757666021c3654db0d0d0d0d0d0d0d0d0d0d0d0d46cb25b203c97ddaeb31c4202cc18b50088a994bbc9c16b88e4602e0616c6039a955de7492c045fbf099946fa3ec66480d0d0d0d0d0d0d0d00000000cf403619396066f9dec0820fbe619827ce34f081b045ef9d2439b5ff788c"
+    },
+    {
+      "number": 14,
+      "description": "directory metadata of the directory with the long name (copy in parent)",
+      "cleartextPath": "/A directory with a name that exceeds the shortening threshold",
+      "file": "vault/d/LV/LAGO4PPRKCJ4PYTKUCD4XDORWZAGFJ/C3W7G3JVKCVVXKGFTI4A4TLE46WXQHPJ.shortened.uvf/dir.uvf",
+      "seedId": "1c3654db",
+      "kdfContext": "dirHeader",
+      "headerKey": "1b827c419955ef7901d82a5bd55ccb036f605e9e22aa6840fb29f1e2f01cff22",
+      "generalHeaderFields": "757666021c3654db",
+      "headerNonce": "0e0e0e0e0e0e0e0e0e0e0e0e",
+      "fileContentKey": "0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e",
+      "encryptedFileContentKey": "58375fb54197fd814893e6650c80cf0868d7a3a1a71a72ba5381fa68839b6358",
+      "tag": "e9cf5238b68700846a4084613b9b18af",
+      "header": "757666021c3654db0e0e0e0e0e0e0e0e0e0e0e0e58375fb54197fd814893e6650c80cf0868d7a3a1a71a72ba5381fa68839b6358e9cf5238b68700846a4084613b9b18af",
+      "cleartextLength": 32,
+      "cleartextSha256": "00e988677eecf94c0bb9233371c7c0d6f4db8ebdcdecb7c5ebaa666f17249227",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "0e0e0e0e0e0e0e0e00000000",
+          "ad": "000000000e0e0e0e0e0e0e0e0e0e0e0e",
+          "cleartextLength": 32,
+          "cleartext": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+          "ciphertext": "b21d4277eeab4db093fd324c432200838f8664cd02f66ae224d7a34ce31f7c9f",
+          "tag": "44d300a663822d55cd076ec1f8ad9d38"
+        }
+      ],
+      "ciphertextLength": 128,
+      "ciphertextSha256": "bc6d3ad5fa446a395d0b56994dcef4ea86e18d82b474b8bbadb9339f0abaf907",
+      "cleartext": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+      "ciphertext": "757666021c3654db0e0e0e0e0e0e0e0e0e0e0e0e58375fb54197fd814893e6650c80cf0868d7a3a1a71a72ba5381fa68839b6358e9cf5238b68700846a4084613b9b18af0e0e0e0e0e0e0e0e00000000b21d4277eeab4db093fd324c432200838f8664cd02f66ae224d7a34ce31f7c9f44d300a663822d55cd076ec1f8ad9d38"
+    },
+    {
+      "number": 15,
+      "description": "directory metadata of the directory with the long name (own copy)",
+      "cleartextPath": "/A directory with a name that exceeds the shortening threshold",
+      "file": "vault/d/2L/XA3DHEKXZVBX7NB4PMEDJL2CMY56UO/dir.uvf",
+      "seedId": "1c3654db",
+      "kdfContext": "dirHeader",
+      "headerKey": "1b827c419955ef7901d82a5bd55ccb036f605e9e22aa6840fb29f1e2f01cff22",
+      "generalHeaderFields": "757666021c3654db",
+      "headerNonce": "0f0f0f0f0f0f0f0f0f0f0f0f",
+      "fileContentKey": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+      "encryptedFileContentKey": "19b25727e583300c737899b42e2ec17a47ff0aa4fbb4c3c3aef15c5cfe36495f",
+      "tag": "a7d2c0e223e2d7fb43287765b7a02d1f",
+      "header": "757666021c3654db0f0f0f0f0f0f0f0f0f0f0f0f19b25727e583300c737899b42e2ec17a47ff0aa4fbb4c3c3aef15c5cfe36495fa7d2c0e223e2d7fb43287765b7a02d1f",
+      "cleartextLength": 32,
+      "cleartextSha256": "00e988677eecf94c0bb9233371c7c0d6f4db8ebdcdecb7c5ebaa666f17249227",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "0f0f0f0f0f0f0f0f00000000",
+          "ad": "000000000f0f0f0f0f0f0f0f0f0f0f0f",
+          "cleartextLength": 32,
+          "cleartext": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+          "ciphertext": "97dd18b95ec5f04e4fffcf089218e2be54581ea862210e5d9bc57eed91c1be1c",
+          "tag": "a837edc61e4e32ff49a85673f667e190"
+        }
+      ],
+      "ciphertextLength": 128,
+      "ciphertextSha256": "9056e37ebaf57ffa3d40847ff3a29b1c59a13bd7ab93ad4614a2c0df89297c74",
+      "cleartext": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+      "ciphertext": "757666021c3654db0f0f0f0f0f0f0f0f0f0f0f0f19b25727e583300c737899b42e2ec17a47ff0aa4fbb4c3c3aef15c5cfe36495fa7d2c0e223e2d7fb43287765b7a02d1f0f0f0f0f0f0f0f0f0000000097dd18b95ec5f04e4fffcf089218e2be54581ea862210e5d9bc57eed91c1be1ca837edc61e4e32ff49a85673f667e190"
+    },
+    {
+      "number": 16,
+      "description": "regular file, long name",
+      "cleartextPath": "/A directory with a name that exceeds the shortening threshold/A file with a name that exceeds the shortening threshold.txt",
+      "file": "vault/d/2L/XA3DHEKXZVBX7NB4PMEDJL2CMY56UO/L6MSU46QT7Y6U3YVLRXUATMOKTAUIKWN.shortened.uvf",
+      "seedId": "1c3654db",
+      "kdfContext": "fileHeader",
+      "headerKey": "5fa32b880e3073fb3b79291c513f6fec34b7db32c0a80558b62c50f7551a5434",
+      "generalHeaderFields": "757666021c3654db",
+      "headerNonce": "101010101010101010101010",
+      "fileContentKey": "1010101010101010101010101010101010101010101010101010101010101010",
+      "encryptedFileContentKey": "3595a0cb3de79c4fb88f321645bfa6de52ca32b11726b06742a5b094b27c18bd",
+      "tag": "8682ef64e7a935ec5ea5fed64dd34c26",
+      "header": "757666021c3654db1010101010101010101010103595a0cb3de79c4fb88f321645bfa6de52ca32b11726b06742a5b094b27c18bd8682ef64e7a935ec5ea5fed64dd34c26",
+      "cleartextLength": 17,
+      "cleartextSha256": "89e37a1d7784f566b835e0567a53fd1264b49592e80fcf47002e773be52f1d57",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "101010101010101000000000",
+          "ad": "00000000101010101010101010101010",
+          "cleartextLength": 17,
+          "cleartext": "48656c6c6f2c206c6f6e67206e616d6521",
+          "ciphertext": "609065b4226211acd6b490c36007b95eba",
+          "tag": "eb773367e84306049dd6cbb4c725820f"
+        }
+      ],
+      "ciphertextLength": 113,
+      "ciphertextSha256": "69c0760ceca2ea6b262100add4e8f65619f193772626b1c979c292ee56abc95a",
+      "cleartext": "48656c6c6f2c206c6f6e67206e616d6521",
+      "ciphertext": "757666021c3654db1010101010101010101010103595a0cb3de79c4fb88f321645bfa6de52ca32b11726b06742a5b094b27c18bd8682ef64e7a935ec5ea5fed64dd34c26101010101010101000000000609065b4226211acd6b490c36007b95ebaeb773367e84306049dd6cbb4c725820f"
+    },
+    {
+      "number": 17,
+      "description": "symlink metadata, long name",
+      "cleartextPath": "/A directory with a name that exceeds the shortening threshold/A symlink with a name that exceeds the shortening threshold",
+      "file": "vault/d/2L/XA3DHEKXZVBX7NB4PMEDJL2CMY56UO/FUBGXDDVVXT2MUT3L6TZIC6GBMJUG22Q.shortened.uvf/symlink.uvf",
+      "seedId": "1c3654db",
+      "kdfContext": "symlinkHeader",
+      "headerKey": "cb82965d440d0ecb316a457bd39a1b3e90fd0fc88d112e2583eb463af8a718ef",
+      "generalHeaderFields": "757666021c3654db",
+      "headerNonce": "111111111111111111111111",
+      "fileContentKey": "1111111111111111111111111111111111111111111111111111111111111111",
+      "encryptedFileContentKey": "73e4acf9bda424e4b8940a106bcba3163019b216270a8f48d1270b5ae65459f1",
+      "tag": "8dac5893d57e99956b58fe9411b176a1",
+      "header": "757666021c3654db11111111111111111111111173e4acf9bda424e4b8940a106bcba3163019b216270a8f48d1270b5ae65459f18dac5893d57e99956b58fe9411b176a1",
+      "cleartextLength": 60,
+      "cleartextSha256": "7535f6eebd80ea01c72afdc83f5ee690b23c0d0f6f72622725eaa1a3145d0173",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "111111111111111100000000",
+          "ad": "00000000111111111111111111111111",
+          "cleartextLength": 60,
+          "cleartext": "412066696c6520776974682061206e616d6520746861742065786365656473207468652073686f7274656e696e67207468726573686f6c642e747874",
+          "ciphertext": "ebab22cb500d3a3bcc683de84c501a789069e444be6f16ead872b432c3adad0fabea6526e6589891c56dc3483b427d0e3d4728d8a6c2060707c7af2e",
+          "tag": "d9e5aa5096b2b11c8f52a85fbdb3f2c0"
+        }
+      ],
+      "ciphertextLength": 156,
+      "ciphertextSha256": "1f1dcd7d16819109db467350a4736c09b6d9e13e8b468c1e6fa1ba746e0fd9c5",
+      "cleartext": "412066696c6520776974682061206e616d6520746861742065786365656473207468652073686f7274656e696e67207468726573686f6c642e747874",
+      "ciphertext": "757666021c3654db11111111111111111111111173e4acf9bda424e4b8940a106bcba3163019b216270a8f48d1270b5ae65459f18dac5893d57e99956b58fe9411b176a1111111111111111100000000ebab22cb500d3a3bcc683de84c501a789069e444be6f16ead872b432c3adad0fabea6526e6589891c56dc3483b427d0e3d4728d8a6c2060707c7af2ed9e5aa5096b2b11c8f52a85fbdb3f2c0"
     }
   ]
 }
