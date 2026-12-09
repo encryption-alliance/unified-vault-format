@@ -76,7 +76,7 @@ With this version of the UVF specification, the following header parameters are 
 | Protected Header | `enc` | `A256GCM` | Further encryption algorithms may be added in future versions |
 | Protected Header | `cty` | `json` | `application/json` formally correct but `application/` SHOULD be omitted [as per RFC 7515](https://datatracker.ietf.org/doc/html/rfc7515#section-4.1.10) |
 | Protected Header | `crit` | `["uvf.spec.version"]` | |
-| Protected Header | `uvf.spec.version` | `1` | Version of this specification, an integer from `1` to `255`, to be increased with newer versions. Any other value does not denote compliance with a released version; `0` is reserved for unreleased drafts |
+| Protected Header | `uvf.spec.version` | `2` | Version of this specification, an integer from `1` to `255`, to be increased with newer versions. Any other value does not denote compliance with a released version; `0` is reserved for unreleased drafts |
 
 `zip` MUST be absent (disallowing compression of the payload)
 
@@ -92,10 +92,10 @@ Any recipient-specific header parameter, such as further `alg`-specific ones, MU
 
 #### Example Protected Header
 
-As the current version of this specification only allows for predefined values of the required parameters, a protected header without vendor-specific parameters differs in nothing but the parameter order. Its base64url-encoded version for spec version 1 should therefore be this:
+As the current version of this specification only allows for predefined values of the required parameters, a protected header without vendor-specific parameters differs in nothing but the parameter order. Its base64url-encoded version for spec version 2 should therefore be this:
 
 ```json
-"protected": "eyJlbmMiOiJBMjU2R0NNIiwiY3R5IjoianNvbiIsImNyaXQiOlsidXZmLnNwZWMudmVyc2lvbiJdLCJ1dmYuc3BlYy52ZXJzaW9uIjoxfQ"
+"protected": "eyJlbmMiOiJBMjU2R0NNIiwiY3R5IjoianNvbiIsImNyaXQiOlsidXZmLnNwZWMudmVyc2lvbiJdLCJ1dmYuc3BlYy52ZXJzaW9uIjoyfQ"
 ```
 
 #### Example Per-Recipient Unprotected Header
@@ -144,6 +144,10 @@ With this version of the UVF specification, the payload MUST contain at least th
 * `kdfSalt` (immutable): A 32 byte random value for salting the [KDF](../kdf/README.md) which can in turn be used to generate further salts or IVs, avoiding reuse
 * `recipientDetails`: A map of `kid` values to per-recipient details, see [Recipient Details](#recipient-details)
 
+Optionally, the payload MAY contain:
+
+* `nameShorteningThreshold` (immutable): An integer that enables [file name shortening](../file-name-shortening/README.md) and sets its threshold `T` in bytes. It MUST be either `-1` or at least 46, and 220 is recommended. `-1` explicitly disables shortening, which has the same effect as omitting the member. An application that does not implement file name shortening MUST NOT access a vault in which shortening is enabled
+
 > [!NOTE]
 > When values such as byte sequences have no native representation in JSON, they are base64url-encoded without padding.
 
@@ -165,6 +169,7 @@ With this version of the UVF specification, the payload MUST contain at least th
     "latestSeed": "q8ZMqw",
     "kdf": "HKDF-SHA512",
     "kdfSalt": "NIlr89R7FhochyP4yuXZmDqCnQ0dBB3UZ2D-6oiIjr8",
+    "nameShorteningThreshold": 220,
     "recipientDetails": {
         "com.example.vaultpassword": {
             "alg": "PBES2-HS512+A256KW"

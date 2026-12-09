@@ -2,7 +2,7 @@
 
 ## File Header
 
-Each file MUST have a file header at offset 0 containing:
+Each encrypted file MUST have a file header at offset 0 containing:
 
 * 8 bytes general header fields:
   * 3 byte: ASCII `uvf` [file signature / magic bytes](https://en.wikipedia.org/wiki/List_of_file_signatures)
