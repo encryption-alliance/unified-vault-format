@@ -1,0 +1,641 @@
+{
+  "description": "Test vectors of the Unified Vault Format, spec version 1. Binary values are hex-encoded unless stated otherwise. See README.md.",
+  "specVersion": 1,
+  "vaultMetadata": {
+    "file": "vault/vault.uvf",
+    "kid": "com.example.vaultpassword",
+    "alg": "PBES2-HS512+A256KW",
+    "password": "password",
+    "protectedHeader": {
+      "enc": "A256GCM",
+      "cty": "json",
+      "crit": [
+        "uvf.spec.version"
+      ],
+      "uvf.spec.version": 1
+    },
+    "payload": {
+      "fileFormat": "AES-256-GCM-32k",
+      "nameFormat": "AES-SIV-512-B64URL",
+      "seeds": {
+        "E4HNcg": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+        "0XUoYg": "ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8",
+        "HDZU2w": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8"
+      },
+      "initialSeed": "E4HNcg",
+      "latestSeed": "HDZU2w",
+      "kdf": "HKDF-SHA512",
+      "kdfSalt": "ABEiM0RVZneImaq7zN3u___u3cy7qpmId2ZVRDMiEQA",
+      "recipientDetails": {
+        "com.example.vaultpassword": {
+          "alg": "PBES2-HS512+A256KW"
+        }
+      },
+      "org.example.customfield": 42
+    }
+  },
+  "kdf": {
+    "id": "HKDF-SHA512",
+    "kdfSalt": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+    "seeds": [
+      {
+        "index": 0,
+        "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "seedDigest": "1381cd720b6ee08a5f24cb35a4d0fbab0a9563f7279b5950683904b64ff8010b",
+        "seedId": "1381cd72",
+        "fileHeader": "b667fd4b67738f08d8a2fccf86535375776d0cceed715c25b35abc3ddedc9281",
+        "dirHeader": "014f43b5f9e30023761396eff50c507ed4d0f4bae95ca7ba0b44e5b2dafcf210",
+        "symlinkHeader": "3b2a26f665e819168d86f82590b6fae329328bf23f09bd0c430e7866b5d5b07e",
+        "siv": "f929dd682cd5d49f8f89b92534c4549279e4a115faf79ae154eb37464556a14f4be51d635434e7e048828b435d080f3e732b1aa00941b6de4e59938cc4a0a935",
+        "hmac": "2c51793cc9a0621b5994d4799abf88db87b8113e991a9114671f91f2574defb2fc4650db4e165e437119f52e6cd7a1b516256886b67b8af73c6a2e4140d10306",
+        "rootDirId": "bfacceba0258dd71e0dfb04ce4df0f79af2e169f613b0a370bee05f28e8f8ef5",
+        "seedIdBase64url": "E4HNcg"
+      },
+      {
+        "index": 1,
+        "seed": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "seedDigest": "d1752862d3d74cc2742b14b44894e1f028e862a5711cc0e56337afc7b9eaa769",
+        "seedId": "d1752862",
+        "fileHeader": "34ecd067cfb2f0a552f2e87ad04cf07b00b8f6eac87cc3aa9821ec330c93e264",
+        "dirHeader": "3816c79a1154de8e952e739858ecf1e2aeffb4b2cc3123d09d4e51478d22a03d",
+        "symlinkHeader": "8526582f3cb23e02da69f436305bfcf78c0c34866535851407578753ffcd726a",
+        "siv": "225a798f4acef5322d7c6d84e18498a709f48e781ea34d9ba1203af57d133539766a58416ea706cbbae96b1be03d3f934fdd2df97c2887d9a91fa6e5eaf91b85",
+        "hmac": "fa57d8a23a707f997deace1642201dc62aadcc250be8fb22391df66ad80a6fd08d27638ea6a6cd504ce9be24cc31fff26d85303c351ec0e28dfefd271c7a1bc2",
+        "seedIdBase64url": "0XUoYg"
+      },
+      {
+        "index": 2,
+        "seed": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "seedDigest": "1c3654db11ac51cd3bc9a24a16811b30f2bdb6a59bd138ec30948acbf81207a8",
+        "seedId": "1c3654db",
+        "fileHeader": "5fa32b880e3073fb3b79291c513f6fec34b7db32c0a80558b62c50f7551a5434",
+        "dirHeader": "1b827c419955ef7901d82a5bd55ccb036f605e9e22aa6840fb29f1e2f01cff22",
+        "symlinkHeader": "cb82965d440d0ecb316a457bd39a1b3e90fd0fc88d112e2583eb463af8a718ef",
+        "siv": "6f09f5364fb1085b4bcafa85464a7a9be73ff7ce1a41543c69dc01a73a0dc624b1cffbccfd8252e4727c1c4ad6094c8158890f62e9e06a2d85b2f3fa245d0f7c",
+        "hmac": "4dd5bb6c80b6650e03ff48e40bb423552b95bd2783a3b320acf7a2edb15d13f78643790fb653c22a4ce5e816d32ab5b4eca315264e0f757ad7e8986a0bf46113",
+        "seedIdBase64url": "HDZU2w"
+      }
+    ]
+  },
+  "directories": [
+    {
+      "cleartextPath": "/",
+      "seedId": "1381cd72",
+      "dirId": "bfacceba0258dd71e0dfb04ce4df0f79af2e169f613b0a370bee05f28e8f8ef5",
+      "dirIdHash": "5d56033b8f7c5424f1f89aa821f2e3746d9018a98345a218fff0d725d650d53b",
+      "truncatedHash": "5d56033b8f7c5424f1f89aa821f2e3746d9018a9",
+      "dirIdString": "LVLAGO4PPRKCJ4PYTKUCD4XDORWZAGFJ",
+      "dirPath": "d/LV/LAGO4PPRKCJ4PYTKUCD4XDORWZAGFJ"
+    },
+    {
+      "cleartextPath": "/Subdirectory",
+      "seedId": "1381cd72",
+      "dirId": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+      "dirIdHash": "76ad3281e1fee68c6af5b6406b2c84a49fa42f6a6c03f524b8bacd05a222619d",
+      "truncatedHash": "76ad3281e1fee68c6af5b6406b2c84a49fa42f6a",
+      "dirIdString": "O2WTFAPB73TIY2XVWZAGWLEEUSP2IL3K",
+      "dirPath": "d/O2/WTFAPB73TIY2XVWZAGWLEEUSP2IL3K"
+    },
+    {
+      "cleartextPath": "/Rotated",
+      "seedId": "d1752862",
+      "dirId": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+      "dirIdHash": "19de30a094747e27159a6ab2ebf27b5aaff2fc5e1e7b78744c2fb5f9ccbd227e",
+      "truncatedHash": "19de30a094747e27159a6ab2ebf27b5aaff2fc5e",
+      "dirIdString": "DHPDBIEUOR7COFM2NKZOX4T3LKX7F7C6",
+      "dirPath": "d/DH/PDBIEUOR7COFM2NKZOX4T3LKX7F7C6"
+    }
+  ],
+  "names": [
+    {
+      "parent": "/",
+      "seedId": "1381cd72",
+      "parentDirId": "bfacceba0258dd71e0dfb04ce4df0f79af2e169f613b0a370bee05f28e8f8ef5",
+      "input": "File.txt",
+      "cleartextName": "File.txt",
+      "cleartextNameUtf8": "46696c652e747874",
+      "ciphertext": "30295845b579aaa73a708c98705fa137f3fb82e24619f201",
+      "ciphertextName": "MClYRbV5qqc6cIyYcF-hN_P7guJGGfIB.uvf"
+    },
+    {
+      "parent": "/",
+      "seedId": "1381cd72",
+      "parentDirId": "bfacceba0258dd71e0dfb04ce4df0f79af2e169f613b0a370bee05f28e8f8ef5",
+      "input": "Symlink",
+      "cleartextName": "Symlink",
+      "cleartextNameUtf8": "53796d6c696e6b",
+      "ciphertext": "344869e8ccf864638ead9833176424dd78263a71e6bef8",
+      "ciphertextName": "NEhp6Mz4ZGOOrZgzF2Qk3XgmOnHmvvg.uvf"
+    },
+    {
+      "parent": "/",
+      "seedId": "1381cd72",
+      "parentDirId": "bfacceba0258dd71e0dfb04ce4df0f79af2e169f613b0a370bee05f28e8f8ef5",
+      "input": "Subdirectory",
+      "cleartextName": "Subdirectory",
+      "cleartextNameUtf8": "5375626469726563746f7279",
+      "ciphertext": "28db633958bb81e06ff5de596b4f5970579f5f071c69797dda5dab81",
+      "ciphertextName": "KNtjOVi7geBv9d5Za09ZcFefXwccaXl92l2rgQ.uvf"
+    },
+    {
+      "parent": "/Subdirectory",
+      "seedId": "1381cd72",
+      "parentDirId": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+      "input": "0.bin",
+      "cleartextName": "0.bin",
+      "cleartextNameUtf8": "302e62696e",
+      "ciphertext": "4f36e92f33c2464219ea79dc8e3ccf01bf690f9e57",
+      "ciphertextName": "TzbpLzPCRkIZ6nncjjzPAb9pD55X.uvf"
+    },
+    {
+      "parent": "/Subdirectory",
+      "seedId": "1381cd72",
+      "parentDirId": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+      "input": "32740.bin",
+      "cleartextName": "32740.bin",
+      "cleartextNameUtf8": "33323734302e62696e",
+      "ciphertext": "fe98ea9fc355c936caca7885e7d46714b0c2d8c220b6fdc8c8",
+      "ciphertextName": "_pjqn8NVyTbKyniF59RnFLDC2MIgtv3IyA.uvf"
+    },
+    {
+      "parent": "/Subdirectory",
+      "seedId": "1381cd72",
+      "parentDirId": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+      "input": "32741.bin",
+      "cleartextName": "32741.bin",
+      "cleartextNameUtf8": "33323734312e62696e",
+      "ciphertext": "eb0056cc6e4739f66f9b8394967f2668c35eaa1ff2969ad0ef",
+      "ciphertextName": "6wBWzG5HOfZvm4OUln8maMNeqh_ylprQ7w.uvf"
+    },
+    {
+      "parent": "/",
+      "seedId": "1381cd72",
+      "parentDirId": "bfacceba0258dd71e0dfb04ce4df0f79af2e169f613b0a370bee05f28e8f8ef5",
+      "input": "Cafe\u0301.txt",
+      "cleartextName": "Caf\u00e9.txt",
+      "cleartextNameUtf8": "436166c3a92e747874",
+      "ciphertext": "7df78ea2136bb2415da4995d5d72172d314425ce46f495d174",
+      "ciphertextName": "ffeOohNrskFdpJldXXIXLTFEJc5G9JXRdA.uvf"
+    },
+    {
+      "parent": "/",
+      "seedId": "1381cd72",
+      "parentDirId": "bfacceba0258dd71e0dfb04ce4df0f79af2e169f613b0a370bee05f28e8f8ef5",
+      "input": "Rotated",
+      "cleartextName": "Rotated",
+      "cleartextNameUtf8": "526f7461746564",
+      "ciphertext": "40a6fbd97f683a5ab81433d96e57920030f55e493f08cb",
+      "ciphertextName": "QKb72X9oOlq4FDPZbleSADD1Xkk_CMs.uvf"
+    },
+    {
+      "parent": "/Rotated",
+      "seedId": "d1752862",
+      "parentDirId": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+      "input": "File.txt",
+      "cleartextName": "File.txt",
+      "cleartextNameUtf8": "46696c652e747874",
+      "ciphertext": "21b8102fb7e8b0c8cde5511a61f8c50c5ad025cbb0910e1b",
+      "ciphertextName": "IbgQL7fosMjN5VEaYfjFDFrQJcuwkQ4b.uvf"
+    },
+    {
+      "parent": "/",
+      "seedId": "1381cd72",
+      "parentDirId": "bfacceba0258dd71e0dfb04ce4df0f79af2e169f613b0a370bee05f28e8f8ef5",
+      "input": "Latest.txt",
+      "cleartextName": "Latest.txt",
+      "cleartextNameUtf8": "4c61746573742e747874",
+      "ciphertext": "064096001cdbd96723e8b0f47f102f40c356ee04badd4f2fa892",
+      "ciphertextName": "BkCWABzb2Wcj6LD0fxAvQMNW7gS63U8vqJI.uvf"
+    }
+  ],
+  "objects": [
+    {
+      "number": 1,
+      "description": "directory metadata of / (own copy)",
+      "cleartextPath": "/",
+      "file": "vault/d/LV/LAGO4PPRKCJ4PYTKUCD4XDORWZAGFJ/dir.uvf",
+      "seedId": "1381cd72",
+      "kdfContext": "dirHeader",
+      "headerKey": "014f43b5f9e30023761396eff50c507ed4d0f4bae95ca7ba0b44e5b2dafcf210",
+      "generalHeaderFields": "757666011381cd72",
+      "headerNonce": "010101010101010101010101",
+      "fileContentKey": "0101010101010101010101010101010101010101010101010101010101010101",
+      "encryptedFileContentKey": "026745a88b0d28ea64a9cb670b20c9cc692edfb41ce82c25fac924c09c2e0982",
+      "tag": "9f0efa96a23edbd35994db719ba66389",
+      "header": "757666011381cd72010101010101010101010101026745a88b0d28ea64a9cb670b20c9cc692edfb41ce82c25fac924c09c2e09829f0efa96a23edbd35994db719ba66389",
+      "cleartextLength": 32,
+      "cleartextSha256": "2591c6cdb1dea6749f26bc71363fb04e778c6c984c8b6e069d79798c84324e7c",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "010101010101010100000000",
+          "ad": "00000000010101010101010101010101",
+          "cleartextLength": 32,
+          "cleartext": "bfacceba0258dd71e0dfb04ce4df0f79af2e169f613b0a370bee05f28e8f8ef5",
+          "ciphertext": "62be8aa2030c369f734bf94226c48aaceea76eb7dfcd3fc30ebf11e897811d5f",
+          "tag": "fc456ee62591dc77204f125fb75314ff"
+        }
+      ],
+      "ciphertextLength": 128,
+      "ciphertextSha256": "b9c56c29b9ab60f501c64d9f16ff9ee7d255bb75ee626fc865be15840d928859",
+      "cleartext": "bfacceba0258dd71e0dfb04ce4df0f79af2e169f613b0a370bee05f28e8f8ef5",
+      "ciphertext": "757666011381cd72010101010101010101010101026745a88b0d28ea64a9cb670b20c9cc692edfb41ce82c25fac924c09c2e09829f0efa96a23edbd35994db719ba6638901010101010101010000000062be8aa2030c369f734bf94226c48aaceea76eb7dfcd3fc30ebf11e897811d5ffc456ee62591dc77204f125fb75314ff"
+    },
+    {
+      "number": 2,
+      "description": "regular file",
+      "cleartextPath": "/File.txt",
+      "file": "vault/d/LV/LAGO4PPRKCJ4PYTKUCD4XDORWZAGFJ/MClYRbV5qqc6cIyYcF-hN_P7guJGGfIB.uvf",
+      "seedId": "1381cd72",
+      "kdfContext": "fileHeader",
+      "headerKey": "b667fd4b67738f08d8a2fccf86535375776d0cceed715c25b35abc3ddedc9281",
+      "generalHeaderFields": "757666011381cd72",
+      "headerNonce": "020202020202020202020202",
+      "fileContentKey": "0202020202020202020202020202020202020202020202020202020202020202",
+      "encryptedFileContentKey": "fbafbfa9950abef1a30a239758a74563d361ce7af854b2cdc350afe0be786820",
+      "tag": "eab3dc7bd3e1fd14aa40c5a42150e41c",
+      "header": "757666011381cd72020202020202020202020202fbafbfa9950abef1a30a239758a74563d361ce7af854b2cdc350afe0be786820eab3dc7bd3e1fd14aa40c5a42150e41c",
+      "cleartextLength": 13,
+      "cleartextSha256": "dffd6021bb2bd5b0af676290809ec3a53191dd81c7f70a4b28688a362182986f",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "020202020202020200000000",
+          "ad": "00000000020202020202020202020202",
+          "cleartextLength": 13,
+          "cleartext": "48656c6c6f2c20576f726c6421",
+          "ciphertext": "d53533065362a7b1e5ec737866",
+          "tag": "545dce0702a73474dd02601c750d2d00"
+        }
+      ],
+      "ciphertextLength": 109,
+      "ciphertextSha256": "0880757d9bf36111d170e8fe94c114c717df16b9d21cc77756d4a2bd81ade617",
+      "cleartext": "48656c6c6f2c20576f726c6421",
+      "ciphertext": "757666011381cd72020202020202020202020202fbafbfa9950abef1a30a239758a74563d361ce7af854b2cdc350afe0be786820eab3dc7bd3e1fd14aa40c5a42150e41c020202020202020200000000d53533065362a7b1e5ec737866545dce0702a73474dd02601c750d2d00"
+    },
+    {
+      "number": 3,
+      "description": "symlink metadata",
+      "cleartextPath": "/Symlink",
+      "file": "vault/d/LV/LAGO4PPRKCJ4PYTKUCD4XDORWZAGFJ/NEhp6Mz4ZGOOrZgzF2Qk3XgmOnHmvvg.uvf/symlink.uvf",
+      "seedId": "1381cd72",
+      "kdfContext": "symlinkHeader",
+      "headerKey": "3b2a26f665e819168d86f82590b6fae329328bf23f09bd0c430e7866b5d5b07e",
+      "generalHeaderFields": "757666011381cd72",
+      "headerNonce": "030303030303030303030303",
+      "fileContentKey": "0303030303030303030303030303030303030303030303030303030303030303",
+      "encryptedFileContentKey": "a1f6ba5417df0543173726c4a6104221a6cc03a1c6685f211e9220e152141a35",
+      "tag": "b027066cb7a1375c4128e120693b4850",
+      "header": "757666011381cd72030303030303030303030303a1f6ba5417df0543173726c4a6104221a6cc03a1c6685f211e9220e152141a35b027066cb7a1375c4128e120693b4850",
+      "cleartextLength": 8,
+      "cleartextSha256": "3cc9ce89bc573c44d1771b11e8b20406db2927b959e8f90a671ebec16eaa352c",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "030303030303030300000000",
+          "ad": "00000000030303030303030303030303",
+          "cleartextLength": 8,
+          "cleartext": "46696c652e747874",
+          "ciphertext": "924d9a840ec3ad5e",
+          "tag": "c97fee895a51b947ae7af1de2b4a85be"
+        }
+      ],
+      "ciphertextLength": 104,
+      "ciphertextSha256": "70165a2b889300117a52bf8cba7389c54c719fc574e685c315f679c7d7b51d28",
+      "cleartext": "46696c652e747874",
+      "ciphertext": "757666011381cd72030303030303030303030303a1f6ba5417df0543173726c4a6104221a6cc03a1c6685f211e9220e152141a35b027066cb7a1375c4128e120693b4850030303030303030300000000924d9a840ec3ad5ec97fee895a51b947ae7af1de2b4a85be"
+    },
+    {
+      "number": 4,
+      "description": "directory metadata of /Subdirectory (copy in parent)",
+      "cleartextPath": "/Subdirectory",
+      "file": "vault/d/LV/LAGO4PPRKCJ4PYTKUCD4XDORWZAGFJ/KNtjOVi7geBv9d5Za09ZcFefXwccaXl92l2rgQ.uvf/dir.uvf",
+      "seedId": "1381cd72",
+      "kdfContext": "dirHeader",
+      "headerKey": "014f43b5f9e30023761396eff50c507ed4d0f4bae95ca7ba0b44e5b2dafcf210",
+      "generalHeaderFields": "757666011381cd72",
+      "headerNonce": "040404040404040404040404",
+      "fileContentKey": "0404040404040404040404040404040404040404040404040404040404040404",
+      "encryptedFileContentKey": "28f261c8338d150f21dbe955c815e595891f1fcc7f66335ef99c8ab265b872d9",
+      "tag": "1c30035b2c013bc204a68cf49ffd29b5",
+      "header": "757666011381cd7204040404040404040404040428f261c8338d150f21dbe955c815e595891f1fcc7f66335ef99c8ab265b872d91c30035b2c013bc204a68cf49ffd29b5",
+      "cleartextLength": 32,
+      "cleartextSha256": "4d8d274ff7e176af977a95a0055c8c5f3478d38640343a060cee893e56f39957",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "040404040404040400000000",
+          "ad": "00000000040404040404040404040404",
+          "cleartextLength": 32,
+          "cleartext": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+          "ciphertext": "a1d1745653263a298785eafe002e576365caec3edb5de3cdb1b490642d940ec6",
+          "tag": "bd996e2d2939857244ee3f8b3d5a9154"
+        }
+      ],
+      "ciphertextLength": 128,
+      "ciphertextSha256": "2f811a0146c3dc65a6cfd43d02d85794d5878164972c6b3f03db09e4f0764e92",
+      "cleartext": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+      "ciphertext": "757666011381cd7204040404040404040404040428f261c8338d150f21dbe955c815e595891f1fcc7f66335ef99c8ab265b872d91c30035b2c013bc204a68cf49ffd29b5040404040404040400000000a1d1745653263a298785eafe002e576365caec3edb5de3cdb1b490642d940ec6bd996e2d2939857244ee3f8b3d5a9154"
+    },
+    {
+      "number": 5,
+      "description": "directory metadata of /Subdirectory (own copy)",
+      "cleartextPath": "/Subdirectory",
+      "file": "vault/d/O2/WTFAPB73TIY2XVWZAGWLEEUSP2IL3K/dir.uvf",
+      "seedId": "1381cd72",
+      "kdfContext": "dirHeader",
+      "headerKey": "014f43b5f9e30023761396eff50c507ed4d0f4bae95ca7ba0b44e5b2dafcf210",
+      "generalHeaderFields": "757666011381cd72",
+      "headerNonce": "050505050505050505050505",
+      "fileContentKey": "0505050505050505050505050505050505050505050505050505050505050505",
+      "encryptedFileContentKey": "7ee50f14a3decdcc312162d6e9da53fbb30f3628f79e9e704c762bed08a74eb0",
+      "tag": "ad43c5dafd141982e2122661cf6b0267",
+      "header": "757666011381cd720505050505050505050505057ee50f14a3decdcc312162d6e9da53fbb30f3628f79e9e704c762bed08a74eb0ad43c5dafd141982e2122661cf6b0267",
+      "cleartextLength": 32,
+      "cleartextSha256": "4d8d274ff7e176af977a95a0055c8c5f3478d38640343a060cee893e56f39957",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "050505050505050500000000",
+          "ad": "00000000050505050505050505050505",
+          "cleartextLength": 32,
+          "cleartext": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+          "ciphertext": "621160d4b4f4fe61c60cee058382eae8f14d5f8a4eacd7459a40b42a4ff2af1a",
+          "tag": "5b2c5fe82f67821add5e0a870c7a4b1c"
+        }
+      ],
+      "ciphertextLength": 128,
+      "ciphertextSha256": "d1fbf288acd77cf831ad051e6f23b7a91c9e6496e60178f734ed8797169bfea8",
+      "cleartext": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+      "ciphertext": "757666011381cd720505050505050505050505057ee50f14a3decdcc312162d6e9da53fbb30f3628f79e9e704c762bed08a74eb0ad43c5dafd141982e2122661cf6b0267050505050505050500000000621160d4b4f4fe61c60cee058382eae8f14d5f8a4eacd7459a40b42a4ff2af1a5b2c5fe82f67821add5e0a870c7a4b1c"
+    },
+    {
+      "number": 6,
+      "description": "regular file, empty",
+      "cleartextPath": "/Subdirectory/0.bin",
+      "file": "vault/d/O2/WTFAPB73TIY2XVWZAGWLEEUSP2IL3K/TzbpLzPCRkIZ6nncjjzPAb9pD55X.uvf",
+      "seedId": "1381cd72",
+      "kdfContext": "fileHeader",
+      "headerKey": "b667fd4b67738f08d8a2fccf86535375776d0cceed715c25b35abc3ddedc9281",
+      "generalHeaderFields": "757666011381cd72",
+      "headerNonce": "060606060606060606060606",
+      "fileContentKey": "0606060606060606060606060606060606060606060606060606060606060606",
+      "encryptedFileContentKey": "0e750bb78f6265fe479dd66259ff87a75aa211dab2c8a59480a0712328e00a95",
+      "tag": "416952995af522a57e212b993d1de92e",
+      "header": "757666011381cd720606060606060606060606060e750bb78f6265fe479dd66259ff87a75aa211dab2c8a59480a0712328e00a95416952995af522a57e212b993d1de92e",
+      "cleartextLength": 0,
+      "cleartextSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "060606060606060600000000",
+          "ad": "00000000060606060606060606060606",
+          "cleartextLength": 0,
+          "cleartext": "",
+          "ciphertext": "",
+          "tag": "77c8df731c4ad56b9069bda0a668c237"
+        }
+      ],
+      "ciphertextLength": 96,
+      "ciphertextSha256": "1f4a2f076ed9e97ca0bfa111b5c63d6d19cfdf3c8aef9cebbc8e2c2a8d28c4bc",
+      "cleartext": "",
+      "ciphertext": "757666011381cd720606060606060606060606060e750bb78f6265fe479dd66259ff87a75aa211dab2c8a59480a0712328e00a95416952995af522a57e212b993d1de92e06060606060606060000000077c8df731c4ad56b9069bda0a668c237"
+    },
+    {
+      "number": 7,
+      "description": "regular file, one full block",
+      "cleartextPath": "/Subdirectory/32740.bin",
+      "file": "vault/d/O2/WTFAPB73TIY2XVWZAGWLEEUSP2IL3K/_pjqn8NVyTbKyniF59RnFLDC2MIgtv3IyA.uvf",
+      "seedId": "1381cd72",
+      "kdfContext": "fileHeader",
+      "headerKey": "b667fd4b67738f08d8a2fccf86535375776d0cceed715c25b35abc3ddedc9281",
+      "generalHeaderFields": "757666011381cd72",
+      "headerNonce": "070707070707070707070707",
+      "fileContentKey": "0707070707070707070707070707070707070707070707070707070707070707",
+      "encryptedFileContentKey": "4423e487f3923310d9bcf7b8931f37df61da0c14d73d566c81ade7acbb5f2308",
+      "tag": "f5e3d85a470d2c34843775b4f9799713",
+      "header": "757666011381cd720707070707070707070707074423e487f3923310d9bcf7b8931f37df61da0c14d73d566c81ade7acbb5f2308f5e3d85a470d2c34843775b4f9799713",
+      "cleartextLength": 32740,
+      "cleartextSha256": "801bbaeaa759d244aac13abeab92f1af8cfd3f596955dc20dda87489573cb189",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "070707070707070700000000",
+          "ad": "00000000070707070707070707070707",
+          "cleartextLength": 32740,
+          "ciphertextSha256": "c87e429085bed0f34adefc0d84fc3bf6a2e2a447814f68041b64a5540a75783a",
+          "tag": "9d22a5e08ec247a2f9bd425c9eb67b4d"
+        },
+        {
+          "index": 1,
+          "blockNonce": "070707070707070700000001",
+          "ad": "00000001070707070707070707070707",
+          "cleartextLength": 0,
+          "ciphertextSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tag": "c3efe1f6668ca7e9a86fa0823defb841"
+        }
+      ],
+      "ciphertextLength": 32864,
+      "ciphertextSha256": "e8eaf9ecf22a5b3f34928ac6ee5a27b579837fe2df359b82e8a3042687124dcf",
+      "cleartextPattern": "byte[i] = i mod 251"
+    },
+    {
+      "number": 8,
+      "description": "regular file, one full block and one byte",
+      "cleartextPath": "/Subdirectory/32741.bin",
+      "file": "vault/d/O2/WTFAPB73TIY2XVWZAGWLEEUSP2IL3K/6wBWzG5HOfZvm4OUln8maMNeqh_ylprQ7w.uvf",
+      "seedId": "1381cd72",
+      "kdfContext": "fileHeader",
+      "headerKey": "b667fd4b67738f08d8a2fccf86535375776d0cceed715c25b35abc3ddedc9281",
+      "generalHeaderFields": "757666011381cd72",
+      "headerNonce": "080808080808080808080808",
+      "fileContentKey": "0808080808080808080808080808080808080808080808080808080808080808",
+      "encryptedFileContentKey": "3b175873deba50c575790510e221a0420119e9afc60d877f1d537af355998aaa",
+      "tag": "09b53518c972abdee548bded982d76b2",
+      "header": "757666011381cd720808080808080808080808083b175873deba50c575790510e221a0420119e9afc60d877f1d537af355998aaa09b53518c972abdee548bded982d76b2",
+      "cleartextLength": 32741,
+      "cleartextSha256": "e0a9c94eb164b9cc7e4785be7d56866e16df5d1b36efe1760296b5cd48b22dcf",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "080808080808080800000000",
+          "ad": "00000000080808080808080808080808",
+          "cleartextLength": 32740,
+          "ciphertextSha256": "b8d9023451b8986b409d205a7ea5e47357f07ae93e16370cf2b292918c906bf2",
+          "tag": "3ee32189612d7885198f4c5fd1329fdb"
+        },
+        {
+          "index": 1,
+          "blockNonce": "080808080808080800000001",
+          "ad": "00000001080808080808080808080808",
+          "cleartextLength": 1,
+          "ciphertextSha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89",
+          "tag": "01368b7547986dfaed2c0cb41825ee36"
+        }
+      ],
+      "ciphertextLength": 32865,
+      "ciphertextSha256": "51bd88781b2c215e0075ab6cd1895bd4961d6b701581ee61bd42f42eea90bf71",
+      "cleartextPattern": "byte[i] = i mod 251"
+    },
+    {
+      "number": 9,
+      "description": "regular file, name given in NFD",
+      "cleartextPath": "/Caf\u00e9.txt",
+      "file": "vault/d/LV/LAGO4PPRKCJ4PYTKUCD4XDORWZAGFJ/ffeOohNrskFdpJldXXIXLTFEJc5G9JXRdA.uvf",
+      "seedId": "1381cd72",
+      "kdfContext": "fileHeader",
+      "headerKey": "b667fd4b67738f08d8a2fccf86535375776d0cceed715c25b35abc3ddedc9281",
+      "generalHeaderFields": "757666011381cd72",
+      "headerNonce": "090909090909090909090909",
+      "fileContentKey": "0909090909090909090909090909090909090909090909090909090909090909",
+      "encryptedFileContentKey": "52344001d5581168b3e5d50a1f25377871e575587712dc357dec6db9916761ca",
+      "tag": "4a198049e558df0fb4a9de389f016336",
+      "header": "757666011381cd7209090909090909090909090952344001d5581168b3e5d50a1f25377871e575587712dc357dec6db9916761ca4a198049e558df0fb4a9de389f016336",
+      "cleartextLength": 17,
+      "cleartextSha256": "6fab8500b136ecf4cd70293b87c34dd03d3d1ef62b8c4312082fc18a93e129b1",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "090909090909090900000000",
+          "ad": "00000000090909090909090909090909",
+          "cleartextLength": 17,
+          "cleartext": "426f6e6a6f7572206c65206d6f6e646521",
+          "ciphertext": "49958a8a8783078b7509bdc0073872dd87",
+          "tag": "4100cc16657aca8e69bd79950de16069"
+        }
+      ],
+      "ciphertextLength": 113,
+      "ciphertextSha256": "2a1eeae8d8b2676f7f21bef07e3b1d8d1432c1bce441ebd2049733640a3bced8",
+      "cleartext": "426f6e6a6f7572206c65206d6f6e646521",
+      "ciphertext": "757666011381cd7209090909090909090909090952344001d5581168b3e5d50a1f25377871e575587712dc357dec6db9916761ca4a198049e558df0fb4a9de389f01633609090909090909090000000049958a8a8783078b7509bdc0073872dd874100cc16657aca8e69bd79950de16069"
+    },
+    {
+      "number": 10,
+      "description": "directory metadata of /Rotated (copy in parent)",
+      "cleartextPath": "/Rotated",
+      "file": "vault/d/LV/LAGO4PPRKCJ4PYTKUCD4XDORWZAGFJ/QKb72X9oOlq4FDPZbleSADD1Xkk_CMs.uvf/dir.uvf",
+      "seedId": "d1752862",
+      "kdfContext": "dirHeader",
+      "headerKey": "3816c79a1154de8e952e739858ecf1e2aeffb4b2cc3123d09d4e51478d22a03d",
+      "generalHeaderFields": "75766601d1752862",
+      "headerNonce": "0a0a0a0a0a0a0a0a0a0a0a0a",
+      "fileContentKey": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+      "encryptedFileContentKey": "057270b68f9441401800214d06bc03f5f816578386fbee2a6a58f2db51593e5c",
+      "tag": "a6dbddde1ec487097c43ca422864e2bd",
+      "header": "75766601d17528620a0a0a0a0a0a0a0a0a0a0a0a057270b68f9441401800214d06bc03f5f816578386fbee2a6a58f2db51593e5ca6dbddde1ec487097c43ca422864e2bd",
+      "cleartextLength": 32,
+      "cleartextSha256": "82d86408530b765e46ebf47807095027e807bc08674b0de77ee5ef2fae7d0492",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "0a0a0a0a0a0a0a0a00000000",
+          "ad": "000000000a0a0a0a0a0a0a0a0a0a0a0a",
+          "cleartextLength": 32,
+          "cleartext": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+          "ciphertext": "e7ba9f2f9d6c8787d6bf19b1b3593a6039a7772ada8184aa56409bf4ed7aedce",
+          "tag": "ac745f4dfa7d32a8567b490960b5a4f7"
+        }
+      ],
+      "ciphertextLength": 128,
+      "ciphertextSha256": "2a44b1faf409c04e117a19395e92beee5381f9c9973ef004651b51039963d957",
+      "cleartext": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+      "ciphertext": "75766601d17528620a0a0a0a0a0a0a0a0a0a0a0a057270b68f9441401800214d06bc03f5f816578386fbee2a6a58f2db51593e5ca6dbddde1ec487097c43ca422864e2bd0a0a0a0a0a0a0a0a00000000e7ba9f2f9d6c8787d6bf19b1b3593a6039a7772ada8184aa56409bf4ed7aedceac745f4dfa7d32a8567b490960b5a4f7"
+    },
+    {
+      "number": 11,
+      "description": "directory metadata of /Rotated (own copy)",
+      "cleartextPath": "/Rotated",
+      "file": "vault/d/DH/PDBIEUOR7COFM2NKZOX4T3LKX7F7C6/dir.uvf",
+      "seedId": "d1752862",
+      "kdfContext": "dirHeader",
+      "headerKey": "3816c79a1154de8e952e739858ecf1e2aeffb4b2cc3123d09d4e51478d22a03d",
+      "generalHeaderFields": "75766601d1752862",
+      "headerNonce": "0b0b0b0b0b0b0b0b0b0b0b0b",
+      "fileContentKey": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+      "encryptedFileContentKey": "6a518ff24a81d87b868a10a959b874507e8d8349829f2912795bb0379962cfb8",
+      "tag": "fc41fc7e7cd5dc8196bb6efb34416444",
+      "header": "75766601d17528620b0b0b0b0b0b0b0b0b0b0b0b6a518ff24a81d87b868a10a959b874507e8d8349829f2912795bb0379962cfb8fc41fc7e7cd5dc8196bb6efb34416444",
+      "cleartextLength": 32,
+      "cleartextSha256": "82d86408530b765e46ebf47807095027e807bc08674b0de77ee5ef2fae7d0492",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "0b0b0b0b0b0b0b0b00000000",
+          "ad": "000000000b0b0b0b0b0b0b0b0b0b0b0b",
+          "cleartextLength": 32,
+          "cleartext": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+          "ciphertext": "e74e5d7c4ae9038277da18c37f5f06b223d66b9dc8afbade77fd7e311b5d25c8",
+          "tag": "1bbb33ca2f4679df7913f9daec129227"
+        }
+      ],
+      "ciphertextLength": 128,
+      "ciphertextSha256": "cc27a109b5307bf1b89b8e70a731791b7138d5dd77cc019df18ab232a2e4d75a",
+      "cleartext": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+      "ciphertext": "75766601d17528620b0b0b0b0b0b0b0b0b0b0b0b6a518ff24a81d87b868a10a959b874507e8d8349829f2912795bb0379962cfb8fc41fc7e7cd5dc8196bb6efb344164440b0b0b0b0b0b0b0b00000000e74e5d7c4ae9038277da18c37f5f06b223d66b9dc8afbade77fd7e311b5d25c81bbb33ca2f4679df7913f9daec129227"
+    },
+    {
+      "number": 12,
+      "description": "regular file",
+      "cleartextPath": "/Rotated/File.txt",
+      "file": "vault/d/DH/PDBIEUOR7COFM2NKZOX4T3LKX7F7C6/IbgQL7fosMjN5VEaYfjFDFrQJcuwkQ4b.uvf",
+      "seedId": "d1752862",
+      "kdfContext": "fileHeader",
+      "headerKey": "34ecd067cfb2f0a552f2e87ad04cf07b00b8f6eac87cc3aa9821ec330c93e264",
+      "generalHeaderFields": "75766601d1752862",
+      "headerNonce": "0c0c0c0c0c0c0c0c0c0c0c0c",
+      "fileContentKey": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+      "encryptedFileContentKey": "8e376a59f58975578bf6b79a45a7ead41f476e1ccb49a7948e0a46a188043ab8",
+      "tag": "69e71fc9bfd2de17abe8ced8ce5e4c27",
+      "header": "75766601d17528620c0c0c0c0c0c0c0c0c0c0c0c8e376a59f58975578bf6b79a45a7ead41f476e1ccb49a7948e0a46a188043ab869e71fc9bfd2de17abe8ced8ce5e4c27",
+      "cleartextLength": 14,
+      "cleartextSha256": "d65fe92cb4333741be05278e718ea85e1e116f4f1e507cba3862e3b14d76da0b",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "0c0c0c0c0c0c0c0c00000000",
+          "ad": "000000000c0c0c0c0c0c0c0c0c0c0c0c",
+          "cleartextLength": 14,
+          "cleartext": "48656c6c6f2c2053656564203121",
+          "ciphertext": "53bb85804f9738eeb5b1b774c785",
+          "tag": "c7b5d2543bb430d7119b384e9c44aa1b"
+        }
+      ],
+      "ciphertextLength": 110,
+      "ciphertextSha256": "aaabdc1d14b2f2a21d9a1e92006dd59420830298f6c540af4529a67158469c81",
+      "cleartext": "48656c6c6f2c2053656564203121",
+      "ciphertext": "75766601d17528620c0c0c0c0c0c0c0c0c0c0c0c8e376a59f58975578bf6b79a45a7ead41f476e1ccb49a7948e0a46a188043ab869e71fc9bfd2de17abe8ced8ce5e4c270c0c0c0c0c0c0c0c0000000053bb85804f9738eeb5b1b774c785c7b5d2543bb430d7119b384e9c44aa1b"
+    },
+    {
+      "number": 13,
+      "description": "regular file",
+      "cleartextPath": "/Latest.txt",
+      "file": "vault/d/LV/LAGO4PPRKCJ4PYTKUCD4XDORWZAGFJ/BkCWABzb2Wcj6LD0fxAvQMNW7gS63U8vqJI.uvf",
+      "seedId": "1c3654db",
+      "kdfContext": "fileHeader",
+      "headerKey": "5fa32b880e3073fb3b79291c513f6fec34b7db32c0a80558b62c50f7551a5434",
+      "generalHeaderFields": "757666011c3654db",
+      "headerNonce": "0d0d0d0d0d0d0d0d0d0d0d0d",
+      "fileContentKey": "0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
+      "encryptedFileContentKey": "46cb25b203c97ddaeb31c4202cc18b50088a994bbc9c16b88e4602e0616c6039",
+      "tag": "148a63ff11ec56639c7b3306231defe1",
+      "header": "757666011c3654db0d0d0d0d0d0d0d0d0d0d0d0d46cb25b203c97ddaeb31c4202cc18b50088a994bbc9c16b88e4602e0616c6039148a63ff11ec56639c7b3306231defe1",
+      "cleartextLength": 14,
+      "cleartextSha256": "1651fabe72682b3bf8a0f2398499f04de2f100c16c3797520c201d4116b0cc30",
+      "blocks": [
+        {
+          "index": 0,
+          "blockNonce": "0d0d0d0d0d0d0d0d00000000",
+          "ad": "000000000d0d0d0d0d0d0d0d0d0d0d0d",
+          "cleartextLength": 14,
+          "cleartext": "48656c6c6f2c2053656564203221",
+          "ciphertext": "cf403619396066f9dec0820fbe61",
+          "tag": "9827ce34f081b045ef9d2439b5ff788c"
+        }
+      ],
+      "ciphertextLength": 110,
+      "ciphertextSha256": "088e68d4c47fa14b6bc9ffa5d0423ed9163f3fb180f04bb5e69111209a274006",
+      "cleartext": "48656c6c6f2c2053656564203221",
+      "ciphertext": "757666011c3654db0d0d0d0d0d0d0d0d0d0d0d0d46cb25b203c97ddaeb31c4202cc18b50088a994bbc9c16b88e4602e0616c6039148a63ff11ec56639c7b3306231defe10d0d0d0d0d0d0d0d00000000cf403619396066f9dec0820fbe619827ce34f081b045ef9d2439b5ff788c"
+    }
+  ]
+}
